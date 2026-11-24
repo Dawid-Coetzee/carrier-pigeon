@@ -1,13 +1,13 @@
 import { Field, FieldError, FieldLabel } from "@/src/components/ui/field";
 import { Control, Controller } from "react-hook-form";
-import { communityFormSchema } from "../schema";
+import { communityFormSchema } from "../../schema";
 import z from "zod";
 import { Dropzone, DropzoneButton } from "@/src/components/ui/dropzone";
 import Button from "@/src/components/ui/button";
 import Trash from "@/src/components/icons/trash";
 import { cn } from "@/src/lib/utils";
-import { COMMUNITY_MEDIA_TYPES } from "../constants";
-import { CommunityMediaType } from "../types";
+import { COMMUNITY_MEDIA_TYPES } from "../../constants";
+import { CommunityMediaType } from "../../types";
 
 
 type Props = {

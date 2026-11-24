@@ -12,8 +12,8 @@ import {
 import AppSidebarMenuLink from "./app-sidebar-menu-link";
 import AppSidebarMenuCollapsible from "./app-sidebar-menu-collapsible";
 import { Settings } from "../icons/settings";
-import CommunityNavItems from "@/src/features/communities/components/community-nav-items";
-import CommunityCreateDialog from "@/src/features/communities/components/community-create-dialog";
+import CommunityNavItems from "@/src/features/communities/components/community-create/community-nav-items";
+import CommunityCreateDialog from "@/src/features/communities/components/community-create/community-create-dialog";
 import { getAuthSession } from "@/src/lib/auth";
 
 // Menu items.

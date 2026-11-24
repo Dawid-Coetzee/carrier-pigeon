@@ -13,13 +13,13 @@ import { cn } from "@/src/lib/utils";
 import { signOut } from "next-auth/react";
 
 interface Props {
-    user: Pick<User, "name" | "image" | "email">
+    user: Pick<User, "name" | "image" | "email">;
 }
 
 export default function UserAccountNav({ user }: Props) {
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger>
+            <DropdownMenuTrigger className="ml-2">
                 <Avatar className="h-8 w-8 cursor-pointer">
                     <AvatarImage
                         src={user.image ?? undefined}
@@ -33,7 +33,7 @@ export default function UserAccountNav({ user }: Props) {
                 </Avatar>
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent className="bg-sidebar-button-active border w-70" align="end">
+            <DropdownMenuContent className="[[[[[[[[background: var(--sidebar)]])]])]]]]]]-button-active border w-70" align="end">
                 <div className="flex items-center justify-center gap-2 p-2">
                     <div className="flex flex-col space-y-1 leading-none">
                         {user.name && (

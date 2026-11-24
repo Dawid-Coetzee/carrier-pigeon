@@ -31,6 +31,8 @@ export const authOptions: NextAuthOptions = {
         },
 
         async jwt({ token, user }) {
+            if (!user) return token;
+
             const dbUser = await db.user.findFirst({
                 where: {
                     email: token.email,

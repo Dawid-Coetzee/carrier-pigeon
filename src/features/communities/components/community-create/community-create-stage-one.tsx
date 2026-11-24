@@ -1,9 +1,9 @@
 import { Field, FieldCount, FieldError } from "@/src/components/ui/field";
 import { Input } from "@/src/components/ui/input";
 import { Control, Controller } from "react-hook-form";
-import { MAX_NAME_LENGTH, TEXTAREA_ROWS } from "../constants";
+import { MAX_NAME_LENGTH, TEXTAREA_ROWS } from "../../constants";
 import { Textarea } from "@/src/components/ui/textarea";
-import { communityFormSchema } from "../schema";
+import { communityFormSchema } from "../../schema";
 import z from "zod";
 import { cn } from "@/src/lib/utils";
 

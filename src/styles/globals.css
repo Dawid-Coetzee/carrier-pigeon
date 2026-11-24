@@ -55,6 +55,7 @@
   --color-login-button-hover:	var(--login-button-hover);;
   --color-login-button-active: var(--login-button-active);;
   --color-border-muted: var(--border-muted);
+  --color-about: var(--about);
   --color-border: var(--border);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -69,6 +70,8 @@
   --radius-input-rounding: var(--input-rounding);
   --text-description-text: var(--description-text);
   --height-cropping-container-height: var(--cropping-container-height);
+  --aspect-banner: var(--banner-aspect-ratio);
+  --container-banner: var(--banner-width);
 }
 
 :root {
@@ -90,7 +93,7 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: radial-gradient(circle, #d3be9a 0%, #c2a77a 65%, #c9a876 85%);
+  --sidebar: radial-gradient(circle, #c9b8a0 0%, #bea892 65%, #a68968 85%);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-accent: #d4c4a8;
   --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -121,12 +124,15 @@
   --border: #000;
   --text1: #000;
   --text2: #494949;
+  --about: #a68968;
   --preview-card-shadow: 1px 2px 4px 2px #777;
   --button-text: 1.04rem;
   --sidebar-collapsible: .85rem;
   --input-rounding: 20px;
   --description-text: 1.08rem;
   --cropping-container-height: 416px;
+  --banner-aspect-ratio: 1028/128;
+  --banner-width: 1028px;
 
 }
 

@@ -1,6 +1,7 @@
 import { ComponentProps } from 'react';
 import { cva, VariantProps } from "class-variance-authority";
 import { cn } from '@/src/lib/utils';
+import { Loader2 } from 'lucide-react'
 
 export const buttonVariants = cva(cn(
     "flex items-center justify-center gap-2",
@@ -43,6 +44,7 @@ export default function Button({
     className,
     size, 
     disabled,
+    children,
     ...buttonProps 
 }: ButtonProps) {
     return (
@@ -51,6 +53,9 @@ export default function Button({
         data-shape={isIcon ? "circle": "pill"}
         {...buttonProps} 
         disabled={disabled || isLoading}
-    />
+    >
+        {isLoading ? <Loader2 className='mr-2 h-4 w-4 animate-spin' /> : null}
+        {children}
+    </button>
     );
 }

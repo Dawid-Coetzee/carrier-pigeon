@@ -2,7 +2,6 @@ import Button, { buttonVariants } from "@/src/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/public/logo.svg";
-import Search from "../icons/search";
 import Plus from "../icons/plus";
 import Bell from "../icons/bell";
 import { SidebarTrigger } from "../ui/sidebar";
@@ -32,9 +31,9 @@ export default async function Header() {
             </div>
 
             {session?.user ? (<div className="flex items-center">
-                <Button isIcon variant="plain" size="md">
+                <Link href="/submit" className={buttonVariants({ variant:"plain", size:"md"})} data-shape="circle">
                     <Plus />
-                </Button>
+                </Link>
                 <Button isIcon variant="plain" size="md">
                     <Bell />
                 </Button>

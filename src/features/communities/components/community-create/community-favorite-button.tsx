@@ -21,7 +21,7 @@ export default function CommunityFavoriteButton({ isFavorite = false }: Props) {
 
     return (
     <Button 
-        className="hover:bg-sidebar-button-active" 
+        className="hover:[background: var(--sidebar)]-button-active" 
         variant="plain" 
         size="sm" 
         isIcon

@@ -8,23 +8,23 @@ import {
 } from "@/src/components/ui/dialog"
 import CommunityPreview from "./community-preview";
 import { FieldGroup } from "@/src/components/ui/field";
-import { COMMUNITY_CREATE_DIALOG_HEADER_TEXT } from "../constants";
+import { COMMUNITY_CREATE_DIALOG_HEADER_TEXT } from "../../constants";
 import AppSidebarMenuButton from "@/src/components/layouts/app-sidebar-menu-button";
 import { CommunityCreateDialogHeader } from "./community-create-dialog-header";
 import { CommunityCreateDialogFooter } from "./community-create-dialog-footer";
 import CommunityCreateStageOne from "./community-create-stage-one";
-import { CommunityCreateStage } from "../types";
+import { CommunityCreateStage } from "../../types";
 import CommunityCreateStageTwo from "./community-create-stage-two";
 import Cropper from "@/src/components/ui/cropper";
 import useStage from "@/src/hooks/use-stage";
-import UseCommunityCreateForm from "../hooks/use-community-create-form";
-import useCommunityCreateStageOne from "../hooks/use-community-create-stage-one";
-import useCommunityCreateStageTwo from "../hooks/use-community-create-stage-two";
+import UseCommunityCreateForm from "../../hooks/use-community-create-form";
+import useCommunityCreateStageOne from "../../hooks/use-community-create-stage-one";
+import useCommunityCreateStageTwo from "../../hooks/use-community-create-stage-two";
 import CommunityCreateStageThree from "./community-create-stage-three";
 import CommunityCreateStageFour from "./community-create-stage-four";
 import { useMutation } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
-import { communityFormSchema } from "../schema";
+import { communityFormSchema } from "../../schema";
 import z from "zod";
 import { toast } from "sonner";
 
@@ -99,6 +99,10 @@ export default function CommunityCreateDialog() {
                     })
                 }
             }
+
+            toast.error("There was an error.", {
+                description: "Could not create carrier."
+            })
         }
     });
 
