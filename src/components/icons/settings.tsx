@@ -1,9 +1,10 @@
 import { cn } from "@/src/lib/utils";
 import { IconProps } from "@/src/types/icons";
 
-export function Settings({ className }: IconProps) {
+export function Settings({ className, ...props }: IconProps) {
     return (
     <svg 
+        {...props}
         xmlns="http://www.w3.org/2000/svg" 
         fill="currentColor" 
         viewBox="0 0 24 24" 

@@ -1,4 +1,3 @@
-export type IconProps = {
-    className?: string;
-    style?: React.CSSProperties;
-}
+import type { SVGProps } from "react";
+
+export type IconProps = SVGProps<SVGSVGElement>;

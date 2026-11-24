@@ -2,39 +2,40 @@ import DefaultCommunityAvatar from "@/src/components/icons/default-community-ava
 import { Avatar, AvatarFallback, AvatarImage } from "@/src/components/ui/avatar"
 import { SidebarMenuButton, SidebarMenuItem } from "@/src/components/ui/sidebar"
 import Link from "next/link"
-import CommunityFavoriteButton from "./community-favorite-button"
 
-const MOCK_COMMUNITIES = [ 
-    {
-        id: 0,
-        title: "c/carrier", 
-        url: "c/carrier", 
-        avatar: "", 
-        isFavorite: true, 
-        color: "red"
-    }   
-]
-export default function CommunityNavItems() {
-    return MOCK_COMMUNITIES.map(({ id, title, url, avatar, color, isFavorite}) => (
-        <SidebarMenuItem key={id}>
+interface CommunityNavItem {
+    id: string;
+    name: string;
+    avatar: string | null;
+}
+
+interface Props {
+    communities: CommunityNavItem[];
+}
+
+export default function CommunityNavItems({ communities }: Props) {
+    if (communities.length === 0) {
+        return null;
+    }
+
+    return communities.map((community) => (
+        <SidebarMenuItem key={community.id}>
             <SidebarMenuButton className="justify-between" asChild>
-                <Link href={url}>
+                <Link href={`/c/${community.name}`}>
                     <div className="flex items-center gap-2">
                         <Avatar>
-                            <AvatarImage 
-                                src={avatar} 
-                                alt={`${title} community's avatar`}
+                            <AvatarImage
+                                src={community.avatar ?? undefined}
+                                alt={`c/${community.name}'s avatar`}
                             />
-                            <AvatarFallback >
-                                <DefaultCommunityAvatar style={{ color }}/>
+                            <AvatarFallback>
+                                <DefaultCommunityAvatar />
                             </AvatarFallback>
                         </Avatar>
-                        <span>{title}</span>
+                        <span>{community.name}</span>
                     </div>
-                
-                    <CommunityFavoriteButton isFavorite={isFavorite}/>
                 </Link>
             </SidebarMenuButton>
         </SidebarMenuItem>
-    ))
+    ));
 }

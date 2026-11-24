@@ -1,9 +1,10 @@
 import { cn } from "@/src/lib/utils";
 import { IconProps } from "@/src/types/icons";
 
-export default function ExclamationTriangle({ className }: IconProps) {
+export default function ExclamationTriangle({ className, ...props }: IconProps) {
     return (
     <svg 
+    {...props}
     xmlns="http://www.w3.org/2000/svg" 
     fill="currentColor" 
     viewBox="0 0 24 24" 
@@ -25,4 +26,3 @@ export default function ExclamationTriangle({ className }: IconProps) {
     </svg>
     )
 }
-

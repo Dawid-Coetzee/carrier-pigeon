@@ -15,48 +15,54 @@ import { Settings } from "../icons/settings";
 import CommunityNavItems from "@/src/features/communities/components/community-create/community-nav-items";
 import CommunityCreateDialog from "@/src/features/communities/components/community-create/community-create-dialog";
 import { getAuthSession } from "@/src/lib/auth";
-
-// Menu items.
-const items = [
-    {
-    title: "Home",
-    url: "/",
-    icon: <Home />,
-    selected: <Home className="text-primary-button-active"/>
-    },
-    {
-    title: "Popular",
-    url: "/popular",
-    icon: <Popular />,
-    selected: <Popular className="text-primary-button-active"/>
-    },
-    {
-    title: "Explore",
-    url: "/explore",
-    icon: <Explore />,
-    selected: <Explore className="text-primary-button-active"/>
-    },
-    {
-    title: "All",
-    url: "/all",
-    icon: <All />,
-    selected: <All className="text-primary-button-active"/>
-    }
-];
+import { db } from "@/src/lib/db";
+import { GoTrueAdminApi } from "@supabase/supabase-js";
 
 export async  function AppSidebar() {
     const session = await getAuthSession();
+
+    const joinedCarriers = session?.user
+        ? await db.carrier.findMany({
+            where: {
+                pigeons: {
+                    some: {
+                        userId: session.user.id,
+                    },
+                },
+            },
+
+            select: {
+                id: true,
+                name: true,
+                avatar: true,
+            },
+
+            orderBy: {
+                name: "asc",
+            }
+        }) : [];
+
     return (
     <Sidebar>
         <SidebarContent>
         <SidebarGroup>
             <SidebarGroupContent>
             <SidebarMenu>
-                {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                    <AppSidebarMenuLink {...item}/>
+                <SidebarMenuItem key={"Home"}>
+                    <AppSidebarMenuLink 
+                        title="Home"
+                        url="/"
+                        icon={<Home />}
+                        selected={<Home className="text-primary-button-active"/>}
+                    />
+                    {session?.user ? <><AppSidebarMenuLink 
+                        title="Manage Communities" 
+                        url="/communities"
+                        icon={<Settings />}
+                        selected={<Settings className="text-primary-button-active" />}
+                    />
+                    <CommunityCreateDialog /></>: ""}
                 </SidebarMenuItem>
-                ))}
             </SidebarMenu>
             </SidebarGroupContent>
         </SidebarGroup>
@@ -65,20 +71,7 @@ export async  function AppSidebar() {
 
         {session?.user ? <AppSidebarMenuCollapsible title="Communities">
             <SidebarMenu>
-                <SidebarMenuItem>
-                    <CommunityCreateDialog />
-                </SidebarMenuItem>
-                
-                <SidebarMenuItem>
-                    <AppSidebarMenuLink 
-                        title="Manage Communities" 
-                        url="/communities"
-                        icon={<Settings />}
-                        selected={<Settings className="text-primary-button-active" />}
-                    />
-                </SidebarMenuItem>
-
-                <CommunityNavItems />
+                <CommunityNavItems communities={joinedCarriers} />
             </SidebarMenu>
         </AppSidebarMenuCollapsible> : ""}
 

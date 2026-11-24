@@ -1,9 +1,10 @@
 import { cn } from "@/src/lib/utils";
 import { IconProps } from "@/src/types/icons";
 
-export function Favorite({ className }: IconProps) {
+export function Favorite({ className, ...props }: IconProps) {
     return (
     <svg 
+        {...props}
         viewBox="0 0 24 24" 
         fill="currentColor" 
         xmlns="http://www.w3.org/2000/svg" 

@@ -1,7 +1,8 @@
 import { ComponentProps } from 'react';
 import { cva, VariantProps } from "class-variance-authority";
 import { cn } from '@/src/lib/utils';
-import { Loader2 } from 'lucide-react'
+import Spinner from '../icons/spinner';
+
 
 export const buttonVariants = cva(cn(
     "flex items-center justify-center gap-2",
@@ -54,7 +55,7 @@ export default function Button({
         {...buttonProps} 
         disabled={disabled || isLoading}
     >
-        {isLoading ? <Loader2 className='mr-2 h-4 w-4 animate-spin' /> : null}
+        {isLoading ? <Spinner className='mr-2 h-4 w-4 animate-spin' /> : null}
         {children}
     </button>
     );

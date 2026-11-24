@@ -2,9 +2,10 @@ import { cn } from "@/src/lib/utils";
 import { IconProps } from "@/src/types/icons";
 import "@/src/styles/globals.css";
 
-export function Home({ className }: IconProps) {
+export function Home({ className, ...props }: IconProps) {
     return (
     <svg
+        {...props}
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"
         viewBox="0 0 24 24"
@@ -23,9 +24,10 @@ export function Home({ className }: IconProps) {
     )
 }
 
-export function Popular({ className }: IconProps) {
+export function Popular({ className, ...props }: IconProps) {
     return (
     <svg
+        {...props}
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"
         viewBox="0 0 24 24"
@@ -66,9 +68,10 @@ export function Popular({ className }: IconProps) {
     )
 }
 
-export function Explore({ className }: IconProps) {
+export function Explore({ className, ...props }: IconProps) {
     return (
     <svg
+        {...props}
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"
         viewBox="0 0 24 24"
@@ -121,9 +124,10 @@ export function Explore({ className }: IconProps) {
     )
 }
 
-export function All({ className }: IconProps) {
+export function All({ className, ...props }: IconProps) {
     return (
     <svg
+        {...props}
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"
         viewBox="0 0 24 24"

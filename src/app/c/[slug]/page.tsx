@@ -6,6 +6,7 @@ import { db } from "@/src/lib/db";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CarrierMembershipProvider } from "@/src/components/ui/carrier-membership-provider";
+import { PageLoading } from "@/src/components/ui/page-loading";
 
 
 interface Props {
@@ -16,9 +17,7 @@ interface Props {
 
 export default function Page({params}: Props) {
     return (
-        <Suspense fallback={<div role="status" aria-label="Loading community">
-            Loading community…
-        </div>}>
+        <Suspense fallback={PageLoading()}>
             <CarrierPageContent params={params} />
         </Suspense>
     );
