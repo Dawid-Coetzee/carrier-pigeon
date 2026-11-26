@@ -11,9 +11,10 @@ interface CommunityNavItem {
 
 interface Props {
     communities: CommunityNavItem[];
+    isSubmit?: boolean;
 }
 
-export default function CommunityNavItems({ communities }: Props) {
+export default function CommunityNavItems({ communities, isSubmit = false }: Props) {
     if (communities.length === 0) {
         return null;
     }
@@ -21,7 +22,7 @@ export default function CommunityNavItems({ communities }: Props) {
     return communities.map((community) => (
         <SidebarMenuItem key={community.id}>
             <SidebarMenuButton className="justify-between" asChild>
-                <Link href={`/c/${community.name}`}>
+                <Link href={isSubmit ? `/c/${community.name}/submit` : `/c/${community.name}`}>
                     <div className="flex items-center gap-2">
                         <Avatar>
                             <AvatarImage

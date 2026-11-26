@@ -6,8 +6,9 @@ import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
 
-import { Button } from "@/src/components/ui/button"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import Button from "@/src/components/ui/button"
+import ChevronDown from "../icons/chevron"
+
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -173,8 +174,8 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 
 function CarouselPrevious({
   className,
-  variant = "outline",
-  size = "icon-sm",
+  variant = "bordered",
+  size = "sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
@@ -184,8 +185,9 @@ function CarouselPrevious({
       data-slot="carousel-previous"
       variant={variant}
       size={size}
+      isIcon={true}
       className={cn(
-        "absolute touch-manipulation rounded-full",
+        "group absolute touch-manipulation rounded-full",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -195,7 +197,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <ChevronLeftIcon />
+      <ChevronDown className="rotate-90 text-white group-disabled:text-gray-400" />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -203,8 +205,8 @@ function CarouselPrevious({
 
 function CarouselNext({
   className,
-  variant = "outline",
-  size = "icon-sm",
+  variant = "bordered",
+  size = "sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
@@ -214,8 +216,9 @@ function CarouselNext({
       data-slot="carousel-next"
       variant={variant}
       size={size}
+      isIcon={true}
       className={cn(
-        "absolute touch-manipulation rounded-full",
+        "group absolute touch-manipulation rounded-full",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -225,7 +228,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <ChevronRightIcon />
+      <ChevronDown className="-rotate-90 text-white group-disabled:text-gray-400" />
       <span className="sr-only">Next slide</span>
     </Button>
   )

@@ -80,29 +80,27 @@ async function CarrierPageContent({params}: Props) {
             initialIsMember={isMember}
             initialMemberCount={memberCount}
         >
-            <div className="absolute left-0 w-screen">
-                <CommunityPageHeader 
-                    name={carrier.name} 
-                    banner={carrier.banner || undefined} 
-                    avatar={carrier.avatar || undefined} carrierId={carrier.id} 
-                    session={isLoggedIn} 
-                    isCreator={isCreator}
-                />
-                <div 
-                    className="max-w-257 flex flex-col-reverse gap-6 md:grid md:grid-cols-[minmax(66.667%,75%)_minmax(0,1fr)] mx-auto w-full md:w-11/12 lg:w-10/12 ">
-                    <main >
+            <CommunityPageHeader 
+                name={carrier.name} 
+                banner={carrier.banner || undefined} 
+                avatar={carrier.avatar || undefined} carrierId={carrier.id} 
+                session={isLoggedIn} 
+                isCreator={isCreator}
+            />
+            <div 
+                className="max-w-257 flex flex-col-reverse gap-6 md:grid md:grid-cols-[minmax(66.667%,75%)_minmax(0,1fr)] mx-auto w-full md:w-11/12 lg:w-10/12 ">
+                <main >
 
-                    </main>
+                </main>
 
-                    <aside>
-                        <CommunityPageAbout 
-                            name={carrier.name} 
-                            description={carrier.description} 
-                            created={createdAt} 
-                            category={carrier.category} 
-                        />
-                    </aside>
-                </div>
+                <aside>
+                    <CommunityPageAbout 
+                        name={carrier.name} 
+                        description={carrier.description} 
+                        created={createdAt} 
+                        category={carrier.category} 
+                    />
+                </aside>
             </div>
         </CarrierMembershipProvider>
     );

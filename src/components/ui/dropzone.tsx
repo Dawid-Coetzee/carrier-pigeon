@@ -2,6 +2,7 @@
 
 import ImageAttach from "@/src/components/icons/image-attach";
 import Button from "@/src/components/ui/button";
+import { cn } from "@/src/lib/utils";
 import type { MouseEvent, ReactNode } from "react";
 import { createContext, useContext } from "react";
 import type { DropEvent, DropzoneOptions, FileRejection } from "react-dropzone";
@@ -15,6 +16,13 @@ type DropzoneContextType = {
     minSize?: DropzoneOptions["minSize"];
     maxFiles?: DropzoneOptions["maxFiles"];
 };
+
+type DropzoneButtonProps = {
+    variant?: "primary" | "bordered" | "secondary" | "destructive" | "selected" | "login" | "plain" | null | undefined;
+    text?: string;
+    size?: "sm" | "md" | "lg" | null | undefined;
+    className?: string;
+}
 
 const DropzoneContext = createContext<DropzoneContextType | undefined>(
     undefined
@@ -87,19 +95,25 @@ export const Dropzone = ({
     );
 };
 
-export function DropzoneButton() {
+export function  DropzoneButton({
+    variant,
+    text,
+    size,
+    className
+}: DropzoneButtonProps) {
     const { src, onClick } = useDropzoneContext();
     const hasFiles = ( src?.length ?? 0 ) > 0
 
     return (
         <Button 
-            variant={hasFiles ? "bordered" : "secondary"} 
-            size="sm" 
+            variant={variant || (hasFiles ? "bordered" : "secondary")} 
+            size={size || "sm"} 
             type="button"
             onClick={onClick}
+            className={className}
         >
-            <ImageAttach className="size-5"/>
-            <span>{hasFiles ? "Change" : "Add"}</span>
+            <ImageAttach className={cn("size-5", className)}/>
+            <span>{text || (hasFiles ? "Change" : "Add")}</span>
         </Button>
     )
 }
