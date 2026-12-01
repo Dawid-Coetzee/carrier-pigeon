@@ -5,6 +5,7 @@ import type EditorJS from "@editorjs/editorjs";
 import { OutputData } from "@editorjs/editorjs";
 import { cn } from "@/src/lib/utils";
 import "@/src/styles/editor.css";
+import { toast } from "sonner";
 
 interface EditorFieldProps {
     value: OutputData;
@@ -60,18 +61,32 @@ export function EditorField({
                     inlineCode: InlineCode,
                 },
                 onChange: async (api) => {
+                    let savedData;
                     try{
-                        const savedData = await api.saver.save();
-                        onChangeRef.current(savedData);
+                        savedData = await api.saver.save();
                     } catch (error) {
                         console.error(`Failed to save Editor.js content: ${error}`)
+
+                        if (!cancelled) {
+                            toast.error("Your changes couldn't be saved. Please try editing again.");
+                        }
+
+                        return;
                     }
+
+                    onChangeRef.current(savedData);
                 }
-            });
+            });       
         }
+
+        
 
         void initializeEditor().catch((error: unknown) => {
             console.error("Failed to initialize Editor.js", error);
+
+            if (!cancelled) {
+                toast.error("The editor couldn't be loaded. Please refresh and try again.");
+            }
         });
 
         return () => {
@@ -81,7 +96,6 @@ export function EditorField({
         };
     }, [])
 
-
     return (
         <div 
             className={cn(
@@ -89,7 +103,6 @@ export function EditorField({
                 "font-sans text-text1 font-semibold", 
                 "min-h-12 p-4 border-2 rounded-input-rounding w-full editor-field",
                 "focus-within:outline-2 cursor-text",
-                "has-[textarea[aria-invalid=true]]:outline has-[textarea[aria-invalid=true]]:outline-destructive"
             )}
             ref={holderRef} 
             onBlur={onBlur}

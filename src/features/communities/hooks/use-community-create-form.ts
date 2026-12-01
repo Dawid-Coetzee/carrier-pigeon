@@ -13,10 +13,6 @@ export default function UseCommunityCreateForm() {
             category: "Anime & Cosplay"
         },
     })
-    
-    const onSubmit = (data: z.infer<typeof communityFormSchema>) => {
-        console.log(data);
-    };
 
-    return { form, onSubmit  }
+    return { form }
 }

@@ -49,7 +49,8 @@ function Textarea({ className, label, required, rows, ...props }: Props) {
           required={required}
           className={cn(
             "outline-none w-full resize-none",
-            !rows && "field-sizing-content")}
+            !rows && "field-sizing-content",
+            "disabled:cursor-not-allowed")}
           aria-labelledby={label && labelId}
           rows={rows}
           {...props}

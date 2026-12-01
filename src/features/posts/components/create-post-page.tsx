@@ -45,15 +45,11 @@ export default async function CreatePost({ initialCommunity }: CreatePostPagePro
     return (
         <div className="relative mx-auto w-full md:w-9/12 lg:w-7/12 pt-5 flex flex-col">
             <CreatePostSelector initialCommunity={initialCommunity} joinedCarriers={joinedCarriers}/>
-            <CreatePostContent className="mt-6"/>
-            <Button
-                variant={"primary"}
-                size={"md"}
-                className="self-end mt-2"
-                type="submit"
-            >
-                Post
-            </Button>
+            <CreatePostContent 
+                carrierName={initialCommunity?.name}
+                className="mt-6" 
+                carrierId={initialCommunity?.id}
+            />
         </div>
     );
 }

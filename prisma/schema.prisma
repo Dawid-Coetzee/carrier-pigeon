@@ -86,19 +86,33 @@ model Subscription {
 }
 
 model Post {
-  id            String     @id @default(cuid())
+  id            String    @id @default(cuid())
   title         String
-  carrier       Carrier @relation(fields: [carrierId], references: [id])
+  body          Json
   carrierId     String
+  authorId      String
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
+  carrier       Carrier   @relation(fields: [carrierId], references: [id])
   author        User      @relation(fields: [authorId], references: [id])
-  authorId      String
-
   comments      Comment[]
-
   votes         Vote[]
+  attachments   PostAttachment[]
+}
+
+model PostAttachment {
+  id            String    @id @default(cuid())
+  postId        String
+  storagePath   String    @unique
+  originalName  String
+  contentType   String
+  size          Int
+  position      Int
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, position])
 }
 
 model Comment {

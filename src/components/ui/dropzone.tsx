@@ -57,6 +57,7 @@ export const Dropzone = ({
     onDrop,
     onError,
     disabled,
+    className,
     src,
     children,
     ...props
@@ -87,7 +88,14 @@ export const Dropzone = ({
         key={JSON.stringify(src)}
         value={{ src, accept, maxSize, minSize, maxFiles, onClick }}
     >
-        <div {...rootProps}>
+        <div 
+        {...rootProps}
+        className={cn(
+            rootProps.className,
+            className,
+            disabled && "cursor-not-allowed **:cursor-not-allowed!"
+        )}
+        >
         <input {...getInputProps()} disabled={disabled} />
         {children}
         </div>

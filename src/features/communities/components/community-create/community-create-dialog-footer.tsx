@@ -1,4 +1,4 @@
-import Button from "@/src/components/ui/button";
+import Button, { buttonVariants } from "@/src/components/ui/button";
 import { DialogClose, DialogFooter } from "@/src/components/ui/dialog";
 import Link from "next/link";
 import { MouseEvent } from "react";
@@ -68,12 +68,14 @@ export function CommunityCreateDialogFooter({
             >
                 Next
             </Button>}
-            {isStageFour && <Button
-                variant="bordered"
-                size="lg"
-            >
-                <Link href={`/c/${name}`}>Go to Community Page</Link>
-            </Button>}
+            {isStageFour && (<DialogClose asChild>
+        <Link
+            href={`/c/${name}`}
+            className={buttonVariants({ variant: "bordered", size: "lg" })}
+        >
+            Go to Community Page
+        </Link>
+    </DialogClose>)}
         </DialogFooter>
     );
 }

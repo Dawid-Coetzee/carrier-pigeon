@@ -9,11 +9,27 @@ export async function POST(req: Request) {
         const session = await getAuthSession();
 
         if (!session?.user) {
-            return new Response("Unauthorized", { status: 401 });
+            return Response.json({ error: "Unauthorized" }, { status: 401 });
         }
 
         const body = await req.json();
         const { carrierId } = CarrierSubscriptionValidator.parse(body);
+
+        const membership = await db.subscription.findUnique({
+            where: {
+                userId_carrierId: {
+                    carrierId,
+                    userId: session.user.id,
+                },
+            }
+        })
+
+        if (membership) {
+            return Response.json(
+                { error: "You are already a member of this carrier." },
+                { status: 409 },
+            );
+        }
 
         await db.subscription.create({
             data: {

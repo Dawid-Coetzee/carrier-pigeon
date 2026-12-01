@@ -36,7 +36,7 @@ export default function CommunityCreateDialog() {
         moveTo 
     } = useStage<CommunityCreateStage>({ initialState: CommunityCreateStage.One });
 
-    const { form, onSubmit } = UseCommunityCreateForm();
+    const { form } = UseCommunityCreateForm();
     
     const {
         name, 
@@ -148,7 +148,7 @@ export default function CommunityCreateDialog() {
             {!!activeCropper && <Cropper {...activeCropper.props}/>}
 
             {/* Form */}
-            {!isCropping && <form id="create-community" onSubmit={form.handleSubmit(onSubmit)}>
+            {!isCropping && <form id="create-community" onSubmit={createCommunity}>
                 <FieldGroup>
                     {stage === CommunityCreateStage.One && (
                     <CommunityCreateStageOne 

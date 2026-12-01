@@ -1,5 +1,6 @@
 import z from "zod";
 
+const MAX_ATTACHMENT_SIZE = 6 * 1024 * 1024;
 const attachmentSchema = z
     .file({ error: "Invalid value" })
     .mime(
@@ -20,7 +21,7 @@ const attachmentSchema = z
 const editorBlockSchema = z.object({
     id: z.string().optional(),
     type: z.string(),
-    data: z.record(z.string(), z.unknown()),
+    data: z.record(z.string(), z.json()),
 });
 
 const editorBodySchema = z.object({
@@ -29,8 +30,12 @@ const editorBodySchema = z.object({
     version: z.string().optional(),
 })
 
-export const communityPostSchema = z.object({
+export const postFormSchema = z.object({
     title: z.string(),
     body: editorBodySchema,
     attachments: z.array(attachmentSchema).max(4).optional(),
+});
+
+export const createPostRequestSchema = postFormSchema.extend({
+    carrierId: z.string().min(1),
 });

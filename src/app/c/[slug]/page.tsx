@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CarrierMembershipProvider } from "@/src/components/ui/carrier-membership-provider";
 import { PageLoading } from "@/src/components/ui/page-loading";
+import PostCreatedToast from "@/src/features/posts/components/post-created-toast";
 
 
 interface Props {
@@ -80,6 +81,7 @@ async function CarrierPageContent({params}: Props) {
             initialIsMember={isMember}
             initialMemberCount={memberCount}
         >
+            <PostCreatedToast />
             <CommunityPageHeader 
                 name={carrier.name} 
                 banner={carrier.banner || undefined} 
