@@ -55,13 +55,7 @@ export async  function AppSidebar() {
                         icon={<Home />}
                         selected={<Home className="text-primary-button-active"/>}
                     />
-                    {session?.user ? <><AppSidebarMenuLink 
-                        title="Manage Communities" 
-                        url="/communities"
-                        icon={<Settings />}
-                        selected={<Settings className="text-primary-button-active" />}
-                    />
-                    <CommunityCreateDialog /></>: ""}
+                    {session?.user ? <CommunityCreateDialog />: ""}
                 </SidebarMenuItem>
             </SidebarMenu>
             </SidebarGroupContent>

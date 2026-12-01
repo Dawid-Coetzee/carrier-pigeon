@@ -2,9 +2,11 @@
     "js/ts.tsdk.path": "node_modules/typescript/lib",
     "cSpell.words": [
         "communityname",
+        "editorjs",
         "Embla",
         "quicktime",
         "splendour",
-        "supabase"
+        "supabase",
+        "unbracket"
     ]
 }

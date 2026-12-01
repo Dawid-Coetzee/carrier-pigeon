@@ -63,3 +63,57 @@
 .codex-editor__redactor {
     padding-bottom: 0 !important;
 }
+
+.editor-field .codex-editor,
+.editor-field .codex-editor__redactor,
+.editor-field .ce-block,
+.editor-field .ce-block__content {
+    width: 100%;
+    max-width: none;
+}
+
+.editor-field .ce-block__content {
+    margin: 0;
+}
+
+.editor-field .ce-paragraph {
+    width: 100%;
+    min-height: 6rem;
+}
+
+.editor-field .ce-toolbar__content {
+    width: 100%;
+    max-width: none;
+}
+
+.editor-field .ce-toolbar__actions {
+    right: 0;
+    padding-right: 0;
+}
+
+.editor-field .link-tool__content--rendered {
+    background-color: #e8d7b8;
+    color: #241a12;
+    border-color: #8b6842;
+}
+
+.editor-field .ce-code__textarea {
+    background-color: #211b17;
+    color: #f3e8d3;
+    border-color: #8b6842;
+    border-radius: 0.75rem;
+}
+
+.editor-field .tc-wrap {
+    --color-background: #e8d7b8;
+    --color-text-secondary: #584737;
+    --color-border: #8b6842;
+}
+
+.editor-field .tc-cell {
+    color: #241a12;
+}
+
+.editor-field .link-tool__image {
+    border-radius: 0.75rem;
+}

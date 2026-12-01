@@ -4,7 +4,7 @@ import { Field, FieldError } from "@/src/components/ui/field";
 import { Controller } from "react-hook-form";
 import { Textarea } from "@/src/components/ui/textarea";
 import UsePostForm from "../hooks/use-post-form";
-import { MAX_ATTACHMENTS, TEXTAREA_ROWS } from "../constants";
+import { MAX_ATTACHMENTS, MAX_BODY_LENGTH, MAX_BODY_LENGTH_ATTACHMENTS, MAX_TITLE_LENGTH, TEXTAREA_ROWS } from "../constants";
 import { cn } from "@/src/lib/utils";
 import { Dropzone, DropzoneButton } from "@/src/components/ui/dropzone";
 import Button from "@/src/components/ui/button";
@@ -18,6 +18,7 @@ import {
 } from "@/src/components/ui/carousel"
 import AttachmentPreview from "./attachment-preview";
 import { ComponentProps, useCallback, useRef } from "react";
+import { EditorField } from "./editor-field";
 
 
 interface CreatePostContentProps {
@@ -41,27 +42,32 @@ export default function CreatePostContent({ className }: CreatePostContentProps)
             <Controller
                 name="title"
                 control={form.control}
-                render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                        <Textarea
-                            {...field}
-                            id="post-title"
-                            label="Title"
-                            required
-                            aria-invalid={fieldState.invalid}
-                            className="border-2"
-                        />
-                        <div
-                            className={cn(
-                                "flex flex-row-reverse gap-2 justify-between",
-                                "px-4"
-                            )}>
-                            {fieldState.invalid && (
-                                <FieldError errors={[fieldState.error]} />
-                            )}
-                        </div>
-                    </Field>
-                )}
+                render={({ field, fieldState }) => {
+                    const isAtMax = (field.value ?? "").length >= MAX_TITLE_LENGTH;
+
+                    return (
+                        <Field data-invalid={fieldState.invalid}>
+                            <Textarea
+                                {...field}
+                                id="post-title"
+                                label="Title"
+                                required
+                                aria-invalid={fieldState.invalid}
+                                className="border-2"
+                                maxLength={MAX_TITLE_LENGTH}
+                            />
+                            <div
+                                className={cn(
+                                    "flex flex-row-reverse gap-2 justify-between",
+                                    "px-4"
+                                )}>
+                                {(fieldState.invalid && (
+                                    <FieldError errors={[fieldState.error]} />
+                                )) || (isAtMax && <FieldError errors={[{message: `Maximum length of ${MAX_TITLE_LENGTH} characters reached.`}]} />)}
+                            </div>
+                        </Field>
+                    )
+                }}
             />
 
             <Controller
@@ -169,25 +175,12 @@ export default function CreatePostContent({ className }: CreatePostContentProps)
                 name="body"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                        <Textarea
-                            {...field}
-                            id="post-body"
-                            label="Body Text (optional)"
-                            rows={TEXTAREA_ROWS}
-                            aria-invalid={fieldState.invalid}
-                            className="border-2"
-                        />
-                        <div
-                            className={cn(
-                                "flex flex-row-reverse gap-2 justify-between",
-                                "px-4"
-                            )}>
-                            {fieldState.invalid && (
-                                <FieldError errors={[fieldState.error]} />
-                            )}
-                        </div>
-                    </Field>
+                    <EditorField 
+                        value={field.value}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        aria-invalid={fieldState.invalid}
+                    />
                 )}
             />
         </div>

@@ -49,7 +49,7 @@ export default async function CreatePost({ initialCommunity }: CreatePostPagePro
             <Button
                 variant={"primary"}
                 size={"md"}
-                className="self-end"
+                className="self-end mt-2"
                 type="submit"
             >
                 Post
