@@ -7,7 +7,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CarrierMembershipProvider } from "@/src/components/ui/carrier-membership-provider";
 import { PageLoading } from "@/src/components/ui/page-loading";
-import PostCreatedToast from "@/src/features/posts/components/post-created-toast";
+import PostCreatedToast from "@/src/features/posts/components/post-creation/post-created-toast";
+import PostFeed from "@/src/features/posts/components/post-display/post-feed";
+import { supabaseAdmin } from "@/src/lib/supabase-admin";
 
 
 interface Props {
@@ -39,8 +41,9 @@ async function CarrierPageContent({params}: Props) {
                     votes: true,
                     comments: true,
                     carrier: true,
+                    attachments: true,
                 },
-
+                orderBy: { createdAt: "desc" },
                 take: INFINITE_SCROLLING_PAGINATION_RESULTS
             }
         }
@@ -75,6 +78,17 @@ async function CarrierPageContent({params}: Props) {
     year: "numeric",
 })
 
+    const postsWithUrls = carrier.posts.map((post) => ({
+        ...post,
+        attachments: post.attachments.map((attachment) => {
+            const { data } = supabaseAdmin.storage
+                .from("post-attachments")
+                .getPublicUrl(attachment.storagePath)
+
+            return { ...attachment, url: data.publicUrl }
+        })
+    }))
+
     return (
         <CarrierMembershipProvider
             key={carrier.id}
@@ -92,9 +106,9 @@ async function CarrierPageContent({params}: Props) {
             <div 
                 className="max-w-257 flex flex-col-reverse gap-6 md:grid md:grid-cols-[minmax(66.667%,75%)_minmax(0,1fr)] mx-auto w-full md:w-11/12 lg:w-10/12 ">
                 <main >
-
+                    <PostFeed initialPosts={postsWithUrls} carrierName={carrier.name}/>
                 </main>
-
+                    
                 <aside>
                     <CommunityPageAbout 
                         name={carrier.name} 

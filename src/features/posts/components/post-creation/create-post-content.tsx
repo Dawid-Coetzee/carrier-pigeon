@@ -3,8 +3,8 @@
 import { Field, FieldError } from "@/src/components/ui/field";
 import { Controller } from "react-hook-form";
 import { Textarea } from "@/src/components/ui/textarea";
-import UsePostForm from "../hooks/use-post-form";
-import { MAX_ATTACHMENTS, MAX_BODY_LENGTH, MAX_BODY_LENGTH_ATTACHMENTS, MAX_TITLE_LENGTH, TEXTAREA_ROWS } from "../constants";
+import UsePostForm from "../../hooks/use-post-form";
+import { MAX_ATTACHMENTS, MAX_BODY_LENGTH, MAX_BODY_LENGTH_ATTACHMENTS, MAX_TITLE_LENGTH, TEXTAREA_ROWS } from "../../constants";
 import { cn } from "@/src/lib/utils";
 import { Dropzone, DropzoneButton } from "@/src/components/ui/dropzone";
 import Button from "@/src/components/ui/button";
@@ -179,8 +179,9 @@ export default function CreatePostContent({
                                                     </CarouselItem>
                                                     ))}
                                                 </CarouselContent>
-                                                {videos.length === 0 && <CarouselPrevious className="left-2 z-10"/>}
-                                                {videos.length === 0 && <CarouselNext className="right-2 z-10"/>}
+                                                {videos.length === 0 && <>
+                                                <CarouselPrevious className="left-2 z-10"/>
+                                                <CarouselNext className="right-2 z-10"/></>}
                                                 </Carousel>
                                         )}
                                     </div>

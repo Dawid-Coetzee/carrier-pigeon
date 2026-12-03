@@ -24,11 +24,13 @@ const editorBlockSchema = z.object({
     data: z.record(z.string(), z.json()),
 });
 
-const editorBodySchema = z.object({
+export const editorBodySchema = z.object({
     time: z.number().optional(),
     blocks: z.array(editorBlockSchema),
     version: z.string().optional(),
 })
+
+export type EditorBody = z.infer<typeof editorBodySchema>;
 
 export const postFormSchema = z.object({
     title: z.string(),

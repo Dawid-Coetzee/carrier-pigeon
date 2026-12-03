@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const INFINITE_SCROLLING_PAGINATION_RESULTS = 2;
+export const INFINITE_SCROLLING_PAGINATION_RESULTS = 24;
 export const CarrierSubscriptionValidator = z.object({
     carrierId: z.string(),
 })

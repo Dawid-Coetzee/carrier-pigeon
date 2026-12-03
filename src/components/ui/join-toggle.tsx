@@ -13,11 +13,13 @@ import { useCarrierMembership } from "./carrier-membership-provider";
 interface Props {
     carrierName: string;
     carrierId: string;
+    className?: string;
 }
 
 export default function JoinToggle({
     carrierName,
     carrierId,
+    className,
 }: Props) {
     const router = useRouter();
 
@@ -106,6 +108,7 @@ export default function JoinToggle({
         <Button
             isLoading={isLoading}
             onClick={() => (isMember ? leave() : subscribe()) }
+            className={className ?? ""}
         >
             {isMember? "Joined" : "Join"}
         </Button>

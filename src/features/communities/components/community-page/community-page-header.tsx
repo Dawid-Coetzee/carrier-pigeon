@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
     Card,
-    CardContent,
     CardHeader,
     CardTitle,
 } from "@/src/components/ui/card";
@@ -11,7 +10,7 @@ import {
     AvatarImage,
 } from "@/src/components/ui/avatar";
 import DefaultCommunityAvatar from "@/src/components/icons/default-community-avatar";
-import Button, { buttonVariants } from "@/src/components/ui/button";
+import { buttonVariants } from "@/src/components/ui/button";
 import Plus from "@/src/components/icons/plus";
 import Link from "next/link";
 import JoinToggle from "@/src/components/ui/join-toggle";
