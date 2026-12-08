@@ -1,7 +1,7 @@
 "use client";
 
 import { PostWithAttachmentUrls } from "@/src/types/db";
-import { FC, useCallback, useState } from "react";
+import { FC, useCallback, useEffect, useState } from "react";
 import { useIntersection } from "@mantine/hooks"
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { INFINITE_SCROLLING_PAGINATION_RESULTS } from "@/src/config";
@@ -46,6 +46,12 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
         pageParams: [1],
     },
     });
+
+    useEffect(() => {
+        if (entry?.isIntersecting) {
+            fetchNextPage();
+        }
+    }, [entry, fetchNextPage]);
 
     const posts = data?.pages.flatMap((page) => page) ?? initialPosts;
     

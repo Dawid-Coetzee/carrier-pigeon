@@ -17,7 +17,7 @@ async function recountVotes(postId: string, voteType: VoteType) {
             author: true,
             votes: true,
         },
-    })
+    });
 
     if (!post) {
         return Response.json({ error: "Post not found" }, { status: 404 });
