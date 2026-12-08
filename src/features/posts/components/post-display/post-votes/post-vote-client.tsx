@@ -4,25 +4,41 @@ import Arrow from "@/src/components/icons/arrow";
 import Button, { buttonVariants } from "@/src/components/ui/button";
 import { cn } from "@/src/lib/utils";
 import { postVoteRequest } from "@/src/lib/vote";
+import { PostWithAttachmentUrls } from "@/src/types/db";
 import { VoteType } from "@prisma/client";
-import { useMutation } from "@tanstack/react-query";
+import { InfiniteData, QueryKey, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
-import { useState } from "react";
+import { useSession } from "next-auth/react";
 import { toast } from "sonner";
+import { POST_FEED_QUERY_KEY } from "../../../query-keys";
+
+type FeedData = InfiniteData<PostWithAttachmentUrls[]>;
+
+type FeedSnapshot = [
+    QueryKey,
+    FeedData | undefined,
+]
+
+interface VoteMutationContext {
+    previousFeeds: FeedSnapshot[];
+    optimisticallyUpdated: boolean;
+}
 
 interface PostVoteClientProps {
     postId: string;
-    initialVotesAmount: number;
-    initialVote?: VoteType | undefined;
+    votesAmount: number;
+    currentVote?: VoteType;
 }
 
 export default function PostVoteClient({
     postId,
-    initialVotesAmount,
-    initialVote,
+    votesAmount,
+    currentVote,
 }: PostVoteClientProps) {
-    const [votesAmount, setVotesAmount] = useState<number>(initialVotesAmount);
-    const [currentVote, setCurrentVote] = useState(initialVote);
+    const queryClient = useQueryClient();
+
+    const {data: session} = useSession();
+    const userId = session?.user.id;
 
     const {mutate: vote, isPending} = useMutation({
         mutationFn: async (voteType: VoteType) => {
@@ -33,33 +49,94 @@ export default function PostVoteClient({
 
             await axios.patch("/api/carrier/post/vote", payload)
         },
-        onMutate: (voteType) => {
-            const previous = { votesAmount, currentVote };
-            const nextVote = currentVote === voteType ? undefined : voteType;
-            const score = (vote?: VoteType) => vote === "UP" ? 1 : vote === "DOWN" ? -1 : 0;
+        onMutate: async (voteType) => {
+            await queryClient.cancelQueries({
+                queryKey: POST_FEED_QUERY_KEY,
+            })
 
-            setCurrentVote(nextVote);
-            setVotesAmount(votesAmount + score(nextVote) - score(currentVote));
+            const previousFeeds = queryClient.getQueriesData<FeedData>({
+                queryKey: POST_FEED_QUERY_KEY,
+            })
 
-            return previous;
-        },
-        onError: (error, _voteType, previous) => {
-            if (previous) {
-                setVotesAmount(previous.votesAmount);
-                setCurrentVote(previous.currentVote);
-            }
-
-            if (error instanceof AxiosError) {
-                if (error.response?.status === 401) {
-                    return toast.error("You need to login to vote for a post")
+            if (!userId) {
+                return {
+                    previousFeeds,
+                    optimisticallyUpdated: false,
                 }
             }
 
-            return toast.error("Something went wrong", { description: "Your vote was not registered, please try again later."})
+            const nextVote = currentVote === voteType ? undefined : voteType;
+
+            queryClient.setQueriesData<FeedData>(
+                {queryKey: POST_FEED_QUERY_KEY},
+                (oldData) => {
+                    if (!oldData) return oldData;
+
+                    return {
+                        ...oldData,
+                        pages: oldData.pages.map((page) =>
+                            page.map((post) => {
+                                if (post.id !== postId) return post;
+
+                                const otherVotes = post.votes.filter(
+                                    (postVote) => postVote.userId !== userId,
+                                );
+
+                                if (!nextVote) {
+                                    return {
+                                        ...post,
+                                        votes: otherVotes,
+                                    };
+                                }
+
+                                return {
+                                    ...post,
+                                    votes: [
+                                        ...otherVotes,
+                                        {
+                                            userId,
+                                            postId,
+                                            type: nextVote,
+                                        },
+                                    ],
+                                };
+                            }),
+                        ),
+                    };
+                },
+            );
+
+            return {
+                previousFeeds,
+                optimisticallyUpdated: true,
+            }
         },
-        
-        
-    })
+        onError: (error, _voteType, context) => {
+            if (context?.optimisticallyUpdated) {
+                context.previousFeeds.forEach(([queryKey, data]) => {
+                    queryClient.setQueryData(queryKey, data);
+                });
+            }
+
+            if (
+                error instanceof AxiosError &&
+                error.response?.status === 401
+            ) {
+                toast.error("You need to login to vote for a post")
+                return;
+            }
+
+            toast.error("Something went wrong", { 
+                description: 
+                "Your vote was not registered, please try again later.",
+            });
+        },
+        onSettled: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: POST_FEED_QUERY_KEY,
+            });
+        },
+    });
 
     return (
         <div className={cn(buttonVariants({variant: "primary"}),"flex items-center gap-1 font-bold min-h-6 p-2")}>

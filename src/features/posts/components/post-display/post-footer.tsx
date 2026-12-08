@@ -22,7 +22,11 @@ export default function PostFooter({
 }: PostProps) {
     return (
         <div className="relative z-20 flex justify-start items-center gap-2">
-            <PostVoteClient postId={postId} initialVotesAmount={voteAmount} initialVote={currentVote}/>
+            <PostVoteClient 
+                postId={postId} 
+                votesAmount={voteAmount} 
+                currentVote={currentVote}
+            />
             <Link href={`/c/${carrierName}/post/${postId}`} className={cn(buttonVariants({variant: "primary"}), "min-h-6 p-2 font-bold")}>
                 <CommentsIcon className="size-6"/>
                 <p>{commentLength}</p>

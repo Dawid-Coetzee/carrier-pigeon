@@ -10,6 +10,7 @@ import { useSession } from "next-auth/react";
 import Post from "./post";
 import { usePathname } from "next/navigation";
 import { editorBodySchema } from "../../schema";
+import { POST_FEED_QUERY_KEY } from "../../query-keys";
 
 interface PostFeedProps {
     initialPosts: PostWithAttachmentUrls[];
@@ -30,7 +31,7 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
     const pathName = usePathname();
 
     const { data, fetchNextPage, isFetchingNextPage } = useInfiniteQuery({
-        queryKey: ["infinite-query", carrierName],
+        queryKey: [...POST_FEED_QUERY_KEY, carrierName],
         initialPageParam: 1,
         queryFn: async ({ pageParam }) => {
         const query =

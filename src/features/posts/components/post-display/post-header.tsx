@@ -69,8 +69,6 @@ export default function PostHeader({
                 <span className="shrink-0">•</span>
                 <span className="shrink-0 whitespace-nowrap">{formatTimeToNow(postAge)}</span>
             </div>
-            
-            {(!isCreator && !isOnCarrierPage) && <JoinToggle carrierId={carrierId} carrierName={carrierName} className="relative z-20 w-12 h-6 text-xs min-h-11 shrink-0 px-3"/>}
         </div>
     );
 }

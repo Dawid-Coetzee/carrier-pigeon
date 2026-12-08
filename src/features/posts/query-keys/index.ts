@@ -1,0 +1,1 @@
+export const POST_FEED_QUERY_KEY = ["infinite-query"] as const;

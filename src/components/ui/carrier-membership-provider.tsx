@@ -4,7 +4,6 @@ import {
     createContext,
     useContext,
     useState,
-    useEffect,
     type ReactNode,
 } from "react";
 
@@ -34,13 +33,6 @@ export function CarrierMembershipProvider({
         isMember: initialIsMember,
         memberCount: initialMemberCount,
     })
-
-    useEffect(() => {
-        setMembershipState({
-            isMember: initialIsMember,
-            memberCount: initialMemberCount,
-        });
-    }, [initialIsMember, initialMemberCount]);
 
     function setMembership(isMember: boolean) {
         setMembershipState((current) => {
