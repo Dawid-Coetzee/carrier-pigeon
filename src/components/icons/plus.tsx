@@ -7,7 +7,7 @@ export default function Plus({ className, ...props }: IconProps) {
         {...props}
         xmlns="http://www.w3.org/2000/svg" 
         fill="currentColor" 
-        viewBox="0 0 24 24" 
+        viewBox="0 0 24 24"
         className={cn("size-7 text-text1", className)}>
             <path 
                 fillRule="evenodd" 

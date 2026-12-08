@@ -23,7 +23,7 @@ export default function AppSidebarMenuLink({ icon, selected, title, url }: Props
             <span className="size-8 flex items-center justify-center">
                 {isActive ? selected : icon}
             </span>
-            <span>{title}</span>
+            <span className="font-bold">{title}</span>
         </Link>
     </SidebarMenuButton>
 

@@ -17,7 +17,7 @@ export default function AppSidebarMenuButton({ icon, title, ...props }: Props) {
         <span className="size-8 flex items-center justify-center">
             {icon}
         </span>
-        <span>{title}</span>
+        <span className="font-bold">{title}</span>
     </SidebarMenuButton>
     )
 }

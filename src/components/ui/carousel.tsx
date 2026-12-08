@@ -7,7 +7,7 @@ import useEmblaCarousel, {
 } from "embla-carousel-react"
 
 import Button from "@/src/components/ui/button"
-import ChevronDown from "../icons/chevron"
+import Arrow from "../icons/arrow"
 
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -187,7 +187,7 @@ function CarouselPrevious({
       size={size}
       isIcon={true}
       className={cn(
-        "group absolute touch-manipulation rounded-full",
+        "group absolute touch-manipulation rounded-full min-h-11",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -197,7 +197,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <ChevronDown className="rotate-90 text-white group-disabled:text-gray-400" />
+      <Arrow className="rotate-180 text-white group-disabled:text-gray-400" />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -218,7 +218,7 @@ function CarouselNext({
       size={size}
       isIcon={true}
       className={cn(
-        "group absolute touch-manipulation rounded-full",
+        "group absolute touch-manipulation rounded-full min-h-11",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -228,7 +228,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <ChevronDown className="-rotate-90 text-white group-disabled:text-gray-400" />
+      <Arrow className="text-white group-disabled:text-gray-400" />
       <span className="sr-only">Next slide</span>
     </Button>
   )

@@ -5,9 +5,12 @@
         "cuid",
         "editorjs",
         "Embla",
+        "fcanvas",
+        "hset",
         "quicktime",
         "splendour",
         "supabase",
-        "unbracket"
+        "unbracket",
+        "UPVOTES"
     ]
 }

@@ -21,7 +21,7 @@ export default function CommunityPageAbout({
     const { memberCount } = useCarrierMembership();
 
     return (
-        <div className="flex flex-col border-2 rounded-md bg-about gap-4 py-4 px-2">
+        <div className="flex flex-col border-2 rounded-md bg-about gap-4 py-4 px-2 break-all">
             <div className="flex flex-col items-start justify-center gap-2">
             <span>
                 <p className="text-md">c/{name}</p>

@@ -6,6 +6,7 @@ import {
 import DefaultCommunityAvatar from "@/src/components/icons/default-community-avatar";
 import { cn, formatTimeToNow } from "@/src/lib/utils";
 import JoinToggle from "@/src/components/ui/join-toggle";
+import Link from "next/link";
 
 interface PostProps {
     postAge: Date;
@@ -29,29 +30,29 @@ export default function PostHeader({
     isOnCarrierPage
 }: PostProps) {
     return (
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center flex-wrap gap-2 text-xs font-bold md:text-sm">
             <div className={cn(
-                "flex justify-between items-center gap-2",
+                "flex min-w-0 flex-1 items-center gap-2",
                 isOnCarrierPage && "justify-start"
             )}>
                 {!isOnCarrierPage ? (
                     <>
-                        <Avatar className="size-8">
+                        <Avatar className="size-8 shrink-0">
                             <AvatarImage src={carrierAvatar} alt={`c/${carrierName}'s Avatar`} />
                             <AvatarFallback>
                                 <DefaultCommunityAvatar className="size-5" />
                             </AvatarFallback>
                         </Avatar>
-                        <a 
-                            className="hover:text-destructive"
+                        <Link
+                            className="relative z-20 hover:text-destructive min-w-0 truncate"
                             href={`/c/${encodeURIComponent(carrierName)}`}
                         >
                             c/{carrierName}
-                        </a>
+                        </Link>
                     </>
                 ) : (
                 <>
-                    <Avatar className="size-8">
+                    <Avatar className="size-8 shrink-0">
                         <AvatarImage 
                             src={posterAvatar} 
                             alt={`p/${posterName}'s Avatar`} 
@@ -62,14 +63,14 @@ export default function PostHeader({
                             {posterName?.charAt(0) ?? "?"}
                         </AvatarFallback>
                     </Avatar>
-                    <span>p/{posterName}</span>
+                    <span className="min-w-0 truncate">p/{posterName}</span>
                 </>
                 )}
-                <span>•</span>
-                {formatTimeToNow(postAge)}
+                <span className="shrink-0">•</span>
+                <span className="shrink-0 whitespace-nowrap">{formatTimeToNow(postAge)}</span>
             </div>
             
-            {(!isCreator && !isOnCarrierPage) && <JoinToggle carrierId={carrierId} carrierName={carrierName} className="w-12 h-6 text-xs"/>}
+            {(!isCreator && !isOnCarrierPage) && <JoinToggle carrierId={carrierId} carrierName={carrierName} className="relative z-20 w-12 h-6 text-xs min-h-11 shrink-0 px-3"/>}
         </div>
     );
 }

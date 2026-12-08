@@ -7,6 +7,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { createContext, useContext } from "react";
 import type { DropEvent, DropzoneOptions, FileRejection } from "react-dropzone";
 import { useDropzone } from "react-dropzone";
+import { useIsMobile } from "@/src/hooks/use-mobile"
 
 type DropzoneContextType = {
     src?: File[];
@@ -22,6 +23,8 @@ type DropzoneButtonProps = {
     text?: string;
     size?: "sm" | "md" | "lg" | null | undefined;
     className?: string;
+    isMobile: boolean;
+    isCustom?: boolean; // allows the programmer to change if the icon shows with a custom boolean
 }
 
 const DropzoneContext = createContext<DropzoneContextType | undefined>(
@@ -107,10 +110,12 @@ export function  DropzoneButton({
     variant,
     text,
     size,
-    className
+    className,
+    isCustom
 }: DropzoneButtonProps) {
     const { src, onClick } = useDropzoneContext();
-    const hasFiles = ( src?.length ?? 0 ) > 0
+    const hasFiles = ( src?.length ?? 0 ) > 0;
+    const isMobile = useIsMobile()
 
     return (
         <Button 
@@ -120,7 +125,7 @@ export function  DropzoneButton({
             onClick={onClick}
             className={className}
         >
-            <ImageAttach className={cn("size-5", className)}/>
+            {(!isMobile || isCustom) && <ImageAttach className={cn("size-5", className)}/>}
             <span>{text || (hasFiles ? "Change" : "Add")}</span>
         </Button>
     )

@@ -104,7 +104,7 @@ async function CarrierPageContent({params}: Props) {
                 isCreator={isCreator}
             />
             <div 
-                className="max-w-257 flex flex-col-reverse gap-6 md:grid md:grid-cols-[minmax(66.667%,75%)_minmax(0,1fr)] mx-auto w-full md:w-11/12 lg:w-10/12 ">
+                className="max-w-257 md:mt-6 flex flex-col-reverse gap-6 md:grid md:grid-cols-[minmax(66.667%,75%)_minmax(0,1fr)] mx-auto w-full md:w-11/12 lg:w-10/12 ">
                 <main >
                     <PostFeed initialPosts={postsWithUrls} carrierName={carrier.name}/>
                 </main>

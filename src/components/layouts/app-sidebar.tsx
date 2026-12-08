@@ -1,4 +1,4 @@
-import { Home, Popular, Explore, All } from "@/src/components/icons/sidebar-icons";
+import Home from "@/src/components/icons/home";
 
 import {
     Sidebar,
@@ -11,12 +11,10 @@ import {
 } from "@/src/components/ui/sidebar";
 import AppSidebarMenuLink from "./app-sidebar-menu-link";
 import AppSidebarMenuCollapsible from "./app-sidebar-menu-collapsible";
-import { Settings } from "../icons/settings";
 import CommunityNavItems from "@/src/features/communities/components/community-create/community-nav-items";
 import CommunityCreateDialog from "@/src/features/communities/components/community-create/community-create-dialog";
 import { getAuthSession } from "@/src/lib/auth";
 import { db } from "@/src/lib/db";
-import { GoTrueAdminApi } from "@supabase/supabase-js";
 
 export async  function AppSidebar() {
     const session = await getAuthSession();
@@ -43,7 +41,7 @@ export async  function AppSidebar() {
         }) : [];
 
     return (
-    <Sidebar>
+    <Sidebar className="z-30">
         <SidebarContent>
         <SidebarGroup>
             <SidebarGroupContent>

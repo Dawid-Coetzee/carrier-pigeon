@@ -33,9 +33,9 @@ export default function CommunityPageHeader({
     isCreator,
 }: props) {
     return (
-    <Card className="relative mx-auto my-2 w-full md:w-11/12 rounded-md p-0 [background:transparent] ring-0 lg:w-10/12 mb-4">
-        <CardHeader className="flex flex-col gap-0 px-0 mx-auto w-full max-w-257">
-            <div className="relative aspect-1028/128 w-full overflow-hidden rounded-md bg-primary-button-active">
+    <Card className="relative -mt-4 md:mx-auto md:my-2 w-full rounded-none md:rounded-md md:w-11/12 p-0 [background:transparent] ring-0 lg:w-10/12 mb-4">
+        <CardHeader className="flex md:pt-10 flex-col gap-0 px-0 mx-auto w-screen md:max-w-257 rounded-none md:rounded-md">
+            <div className="relative aspect-1028/128 w-full overflow-hidden md:rounded-md bg-primary-button-active">
                 {banner && (
                 <Image
                     src={banner}
@@ -48,14 +48,14 @@ export default function CommunityPageHeader({
             </div>
 
             <div className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 pt-4 md:grid-cols-[auto_minmax(0,1fr)_auto]">
-                <Avatar className="-mt-8 size-15 shrink-0 md:size-20">
+                <Avatar className="md:-mt-8 size-12 shrink-0 md:size-20">
                     <AvatarImage src={avatar} alt={`c/${name}'s Avatar`} />
                     <AvatarFallback>
-                        <DefaultCommunityAvatar className="size-9 md:size-12" />
+                        <DefaultCommunityAvatar className="size-8 md:size-12" />
                     </AvatarFallback>
                 </Avatar>
 
-                <CardTitle className="min-w-0 wrap-break-word text-2xl font-semibold text-black md:text-3xl">
+                <CardTitle className="min-w-0 wrap-break-word text-lg font-semibold text-black md:text-3xl">
                     c/{name}
                 </CardTitle>
 

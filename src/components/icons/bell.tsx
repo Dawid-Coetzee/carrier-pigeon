@@ -6,7 +6,7 @@ export default function Bell({ className, ...props }: IconProps) {
     <svg 
         {...props}
         xmlns="http://www.w3.org/2000/svg" 
-        fill="currentColor" 
+        fill="currentColor"
         viewBox="0 0 24 24"
         className={cn("size-6 text-text1", className)}>
             <path 

@@ -4,7 +4,7 @@ import { Field, FieldError } from "@/src/components/ui/field";
 import { Controller } from "react-hook-form";
 import { Textarea } from "@/src/components/ui/textarea";
 import UsePostForm from "../../hooks/use-post-form";
-import { MAX_ATTACHMENTS, MAX_BODY_LENGTH, MAX_BODY_LENGTH_ATTACHMENTS, MAX_TITLE_LENGTH, TEXTAREA_ROWS } from "../../constants";
+import { MAX_ATTACHMENTS, MAX_TITLE_LENGTH } from "../../constants";
 import { cn } from "@/src/lib/utils";
 import { Dropzone, DropzoneButton } from "@/src/components/ui/dropzone";
 import Button from "@/src/components/ui/button";
@@ -19,6 +19,7 @@ import {
 import AttachmentPreview from "./attachment-preview";
 import { ComponentProps, useCallback, useRef } from "react";
 import { EditorField } from "./editor-field";
+import { useIsMobile } from "@/src/hooks/use-mobile";
 
 
 interface CreatePostContentProps {
@@ -44,6 +45,7 @@ export default function CreatePostContent({
     const captureCarouselApi = useCallback((api: CarouselApi) => {
         carouselApi.current = api;
     }, [])
+    const isMobile = useIsMobile();
 
     return (
         <>
@@ -143,12 +145,13 @@ export default function CreatePostContent({
                                 >
                                     <div className={cn("border-2 rounded-md border-dashed flex justify-center items-center min-h-40 relative w-full h-full", hasFiles && "border-solid border-3 border-gray-400")}>
                                         <div className={cn("w-full flex justify-center", hasFiles && "justify-between absolute top-0 p-6 z-10", videos.length > 0 && "justify-end")}>   
-                                            {videos.length === 0 && <DropzoneButton variant={hasFiles ? "primary" : "bordered"} text={hasFiles ? "Add" :"Add images or videos."} size={"sm"}/>}
+                                            {videos.length === 0 && <DropzoneButton className={cn((isMobile && hasFiles) && "absolute top-2 left-1")} variant={hasFiles ? "primary" : "bordered"} text={hasFiles ? "Add" :"Add images or videos."} size={"sm"} isMobile={isMobile} isCustom={!hasFiles}/>}
                                             {hasFiles && <Button
                                                 isIcon={true}
                                                 size={"sm"}
                                                 variant={"destructive"}
                                                 type="button"
+                                                className="absolute top-2 right-1"
                                                 onClick={(event) => {
                                                     event.stopPropagation()
                                                     

@@ -33,7 +33,7 @@ export default function CommunityNavItems({ communities, isSubmit = false }: Pro
                                 <DefaultCommunityAvatar />
                             </AvatarFallback>
                         </Avatar>
-                        <span>{community.name}</span>
+                        <span className="font-bold">{community.name}</span>
                     </div>
                 </Link>
             </SidebarMenuButton>

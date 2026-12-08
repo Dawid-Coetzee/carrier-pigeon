@@ -41,7 +41,7 @@ export default function RootLayout({
             <Suspense fallback={null}>
               <AppSidebar />
             </Suspense>
-            <main className="pt-14 p-4 absolute left-0 w-screen">
+            <main className="pt-14 pb-2 absolute left-0 w-screen">
               {children}
             </main>
           </SidebarProvider>

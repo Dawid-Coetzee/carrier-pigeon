@@ -8,7 +8,7 @@ import {
     SidebarGroupContent,
     SidebarMenuButton
 } from "@/src/components/ui/sidebar";
-import ChevronDown from "../icons/chevron";
+import Arrow from "../icons/arrow";
 import { ReactNode } from "react";
 
 type Props = {
@@ -22,11 +22,11 @@ export default function AppSidebarMenuCollapsible({ title, children }: Props) {
         <SidebarGroup>
             <SidebarMenuButton className="justify-between cursor-pointer" asChild>
                 <CollapsibleTrigger>
-                    <span className="text-sidebar-collapsible uppercase font-medium text-text1 tracking-widest">
+                    <span className="text-sidebar-collapsible uppercase text-text1 tracking-widest font-bold">
                         {title}
                     </span>
                     <span className="h-8 flex items-center">
-                        <ChevronDown className="group-data-[state='open']/collapsible:rotate-180  transition-all ease-in-out duration-400"/>
+                        <Arrow className="rotate-90 group-data-[state='open']/collapsible:-rotate-90 transition-all ease-in-out duration-400"/>
                     </span>
                 </CollapsibleTrigger>
             </SidebarMenuButton>

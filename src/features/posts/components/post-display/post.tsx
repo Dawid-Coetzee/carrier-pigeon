@@ -1,8 +1,10 @@
 import PostHeader from "./post-header";
-import PostContent from "./post-content";
+import PostContentPreview from "./post-content-preview";
 import { OutputData } from "@editorjs/editorjs";
-import { PostAttachmentWithUrl } from "@/src/types/db";
+import { PostAttachmentWithUrl, PostWithAttachmentUrls } from "@/src/types/db";
 import PostFooter from "./post-footer";
+import Link from "next/link";
+import { VoteType } from "@prisma/client";
 
 interface PostProps {
     postAge: Date;
@@ -17,6 +19,9 @@ interface PostProps {
     postBody: OutputData
     postAttachments: PostAttachmentWithUrl[];
     postId: string;
+    comments: PostWithAttachmentUrls["comments"];
+    voteAmount: number;
+    currentVote?: VoteType | undefined;
 }
 
 export default function Post({
@@ -31,32 +36,42 @@ export default function Post({
     postTitle,
     postBody,
     postAttachments,
-    postId
+    postId,
+    comments,
+    voteAmount,
+    currentVote
 }: PostProps) {
     
 
     return (
-        <div className="flex flex-col rounded-md border-2 p-4 bg-post-background hover:bg-input-hover hover:cursor-pointer gap-2">
-            <a href={`/c/${carrierName}/post/${postId}`}>
-                <PostHeader 
-                    carrierName={carrierName} 
-                    isCreator={isCreator} 
-                    postAge={postAge} 
-                    carrierAvatar={carrierAvatar}
-                    carrierId={carrierId}
-                    posterName={posterName} 
-                    isOnCarrierPage={isOnCarrierPage}
-                    posterAvatar={posterAvatar}
-                />
-                <PostContent 
-                    postTitle={postTitle}
-                    postBody={postBody}
-                    postAttachments={postAttachments}
-                />
-                <PostFooter
-
-                />
-            </a>
-        </div>
+        <article className="relative flex flex-col gap-2 rounded-md border-2 p-4 bg-post-background hover:bg-input-hover hover:cursor-pointer">
+            <PostHeader 
+                carrierName={carrierName} 
+                isCreator={isCreator} 
+                postAge={postAge} 
+                carrierAvatar={carrierAvatar}
+                carrierId={carrierId}
+                posterName={posterName} 
+                isOnCarrierPage={isOnCarrierPage}
+                posterAvatar={posterAvatar}
+            />
+            <PostContentPreview 
+                postTitle={postTitle}
+                postBody={postBody}
+                postAttachments={postAttachments}
+            />
+            <PostFooter
+                carrierName={carrierName}
+                postId={postId}
+                commentLength={comments.length}
+                voteAmount={voteAmount}
+                currentVote={currentVote}
+            />
+            <Link
+                href={`/c/${encodeURIComponent(carrierName)}/post/${postId}`}
+                aria-label={`Read post: ${postTitle}`}
+                className="absolute inset-0 z-10 rounded-md"
+            />
+        </article>
     );
 }

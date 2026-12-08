@@ -1,7 +1,7 @@
 "use client";
 
 import { PostWithAttachmentUrls } from "@/src/types/db";
-import { FC, useRef } from "react";
+import { FC, useCallback, useState } from "react";
 import { useIntersection } from "@mantine/hooks"
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { INFINITE_SCROLLING_PAGINATION_RESULTS } from "@/src/config";
@@ -12,14 +12,17 @@ import { usePathname } from "next/navigation";
 import { editorBodySchema } from "../../schema";
 
 interface PostFeedProps {
-    initialPosts: PostWithAttachmentUrls;
+    initialPosts: PostWithAttachmentUrls[];
     carrierName?: string;
 }
 
 const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
-    const lastPostRef = useRef<HTMLElement>(null);
+    const [root, setRoot] = useState<HTMLElement | null>(null);
+    const rootRef = useCallback((node: HTMLElement | null) => {
+        setRoot(node);
+    }, [])
     const { ref, entry } = useIntersection({
-        root: lastPostRef.current,
+        root,
         threshold: 1,
     });
 
@@ -34,7 +37,7 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
             `/api/posts?limit=${INFINITE_SCROLLING_PAGINATION_RESULTS}&page=${pageParam}` +
             (carrierName ? `&carrierName=${encodeURIComponent(carrierName)}` : "");
 
-        const { data } = await axios.get<PostWithAttachmentUrls>(query);
+        const { data } = await axios.get<PostWithAttachmentUrls[]>(query);
         return data;
     },
     getNextPageParam: (_lastPage, pages) => pages.length + 1,
@@ -65,7 +68,7 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
                     return acc;
                 }, 0)
                 
-                const currentVote = post.votes.find((vote) => vote.userId === session?.user.id)
+                const currentVote = post.votes.find((vote) => vote.userId === session?.user.id)?.type ?? undefined;
 
                 if (index === posts.length - 1) {
                     return <li  key={post.id} ref={ref}>
@@ -82,6 +85,9 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
                             postBody={postBody.data}
                             postAttachments={post.attachments}
                             postId={post.id}
+                            comments={post.comments}
+                            voteAmount={voteAmount}
+                            currentVote={currentVote}
                         />
                     </li>
                 } else {
@@ -99,6 +105,9 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
                             postBody={postBody.data}
                             postAttachments={post.attachments}
                             postId={post.id}
+                            comments={post.comments}
+                            voteAmount={voteAmount}
+                            currentVote={currentVote}
                         />
                     </li>
                 }
