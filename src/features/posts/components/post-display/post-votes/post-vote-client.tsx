@@ -4,7 +4,6 @@ import Arrow from "@/src/components/icons/arrow";
 import Button, { buttonVariants } from "@/src/components/ui/button";
 import { cn } from "@/src/lib/utils";
 import { postVoteRequest } from "@/src/lib/vote";
-import { usePrevious } from "@mantine/hooks";
 import { VoteType } from "@prisma/client";
 import { useMutation } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
@@ -24,9 +23,8 @@ export default function PostVoteClient({
 }: PostVoteClientProps) {
     const [votesAmount, setVotesAmount] = useState<number>(initialVotesAmount);
     const [currentVote, setCurrentVote] = useState(initialVote);
-    const previousVote = usePrevious(currentVote);
 
-    const {mutate: vote} = useMutation({
+    const {mutate: vote, isPending} = useMutation({
         mutationFn: async (voteType: VoteType) => {
             const payload: postVoteRequest = {
                 postId,
@@ -35,11 +33,21 @@ export default function PostVoteClient({
 
             await axios.patch("/api/carrier/post/vote", payload)
         },
-        onError: (error, voteType) => {
-            if (voteType === "UP") setVotesAmount((prev) => prev - 1);
-            else setVotesAmount((prev) => prev + 1);
+        onMutate: (voteType) => {
+            const previous = { votesAmount, currentVote };
+            const nextVote = currentVote === voteType ? undefined : voteType;
+            const score = (vote?: VoteType) => vote === "UP" ? 1 : vote === "DOWN" ? -1 : 0;
 
-            setCurrentVote(previousVote);
+            setCurrentVote(nextVote);
+            setVotesAmount(votesAmount + score(nextVote) - score(currentVote));
+
+            return previous;
+        },
+        onError: (error, _voteType, previous) => {
+            if (previous) {
+                setVotesAmount(previous.votesAmount);
+                setCurrentVote(previous.currentVote);
+            }
 
             if (error instanceof AxiosError) {
                 if (error.response?.status === 401) {
@@ -49,17 +57,7 @@ export default function PostVoteClient({
 
             return toast.error("Something went wrong", { description: "Your vote was not registered, please try again later."})
         },
-        onMutate: (type: VoteType) => {
-            if (currentVote === type) {
-                setCurrentVote(undefined)
-                if (type === "UP") setVotesAmount((prev) => prev - 1);
-                else if (type === "DOWN") setVotesAmount((prev) => prev + 1);
-            } else {
-                setCurrentVote(type)
-                if (type === "UP") setVotesAmount((prev) => prev + (currentVote ? 2 : 1));
-                else if (type === "DOWN") setVotesAmount((prev) => prev - (currentVote ? 2 : 1));
-            }
-        },
+        
         
     })
 
@@ -71,6 +69,7 @@ export default function PostVoteClient({
                 variant={"plain"}
                 size={"sm"}
                 aria-label="upvote"
+                disabled={isPending}
             >
                 <Arrow className={cn("-rotate-90", currentVote === "UP" && "text-destructive")}/>
             </Button>
@@ -81,6 +80,7 @@ export default function PostVoteClient({
                 variant={"plain"}
                 size={"sm"}
                 aria-label="downvote"
+                disabled={isPending}
             >
                 <Arrow className={cn("rotate-90", currentVote === "DOWN" && "text-destructive")}/>
             </Button>
