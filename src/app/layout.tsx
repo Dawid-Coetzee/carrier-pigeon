@@ -28,7 +28,11 @@ export default function RootLayout({
   authModal: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={medieval_sharp.variable}>
+    <html 
+      lang="en" 
+      className={medieval_sharp.variable}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
         <Providers>
           <SidebarProvider>

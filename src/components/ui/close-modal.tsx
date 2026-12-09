@@ -9,7 +9,7 @@ export default function CloseModal() {
 
     return (
         <Button 
-            className="absolute top-4 right-4"
+            className="absolute top-4 right-4 text-text1"
             variant="plain" 
             size="sm" 
             isIcon

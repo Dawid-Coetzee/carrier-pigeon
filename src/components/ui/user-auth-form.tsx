@@ -8,7 +8,7 @@ import Google from "../icons/google";
 import { toast } from "sonner";
 
 
-interface Props extends ComponentProps<"div">{}
+interface Props extends ComponentProps<"div">{};
 
 const UserAuthForm: FC<Props> = ({className, ...props}) => {
 
@@ -20,7 +20,7 @@ const UserAuthForm: FC<Props> = ({className, ...props}) => {
         try {
             
             await signIn("google");
-        } catch (error) {
+        } catch {
             // toast notification
             toast.error("a Error occurred while logging in.", {
                 description: "an Error occurred while logging into Google."

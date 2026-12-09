@@ -1,13 +1,14 @@
-import Button, { buttonVariants } from "@/src/components/ui/button";
+import { buttonVariants } from "@/src/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/public/logo.svg";
 import Plus from "../icons/plus";
-import Bell from "../icons/bell";
 import { SidebarTrigger } from "../ui/sidebar";
 import { getAuthSession } from "@/src/lib/auth";
 import UserAccountNav from "../ui/user-account-nav";
 import { connection } from "next/server";
+import SearchBar from "../ui/search-bar";
+import DarkModeToggle from "../ui/dark-mode-toggle";
 
 export default async function Header() {
     await connection();
@@ -25,24 +26,27 @@ export default async function Header() {
                         width={45} 
                         height={45}
                         priority
+                        className="min-w-6"
                     />
                     <span className="hidden md:inline font-bold text-lg relative top-0.5">Carrier Pigeon</span>
                 </Link>
             </div>
 
-            {session?.user ? (<div className="flex items-center">
-                <Link href="/submit" className={buttonVariants({ variant:"plain", size:"md"})} data-shape="circle">
-                    <Plus />
+            <SearchBar />
+
+            <div className="flex items-center"> 
+                <DarkModeToggle />
+                {session?.user ? (<>
+                    <Link href="/submit" className={buttonVariants({ variant:"plain", size:"md"})} data-shape="circle">
+                        <Plus />
+                    </Link>
+                    <UserAccountNav user={session.user} />
+                </>) : (
+                <Link href="/sign-in" className={buttonVariants()}>
+                    Sign In
                 </Link>
-                <Button isIcon variant="plain" size="md">
-                    <Bell />
-                </Button>
-                <UserAccountNav user={session.user} />
-            </div>) : (
-            <Link href="/sign-in" className={buttonVariants()}>
-                Sign In
-            </Link>
-            )}
+                )}
+            </div>  
         </header>
     );
 }
