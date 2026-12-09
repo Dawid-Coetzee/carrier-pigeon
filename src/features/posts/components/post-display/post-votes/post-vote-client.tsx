@@ -11,6 +11,8 @@ import axios, { AxiosError } from "axios";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { POST_FEED_QUERY_KEY } from "../../../query-keys";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 type FeedData = InfiniteData<PostWithAttachmentUrls[]>;
 
@@ -28,17 +30,25 @@ interface PostVoteClientProps {
     postId: string;
     votesAmount: number;
     currentVote?: VoteType;
+    refreshOnSuccess?: boolean;
 }
 
 export default function PostVoteClient({
     postId,
     votesAmount,
     currentVote,
+    refreshOnSuccess = false,
 }: PostVoteClientProps) {
     const queryClient = useQueryClient();
+    const router = useRouter();
 
     const {data: session} = useSession();
     const userId = session?.user.id;
+
+    const [displayVote, setDisplayVote] = useState({
+        votesAmount,
+        currentVote,
+    });
 
     const {mutate: vote, isPending} = useMutation({
         mutationFn: async (voteType: VoteType) => {
@@ -50,6 +60,20 @@ export default function PostVoteClient({
             await axios.patch("/api/carrier/post/vote", payload)
         },
         onMutate: async (voteType) => {
+            const previousDisplay = displayVote;
+            const nextVote = displayVote.currentVote === voteType ? undefined : voteType;
+
+            const score = (value?: VoteType) =>
+                value === "UP" ? 1 : value === "DOWN" ? -1 : 0;
+
+            setDisplayVote({
+                currentVote: nextVote,
+                votesAmount:
+                    displayVote.votesAmount +
+                        score(nextVote) -
+                        score(displayVote.currentVote),
+            })
+
             await queryClient.cancelQueries({
                 queryKey: POST_FEED_QUERY_KEY,
             })
@@ -60,12 +84,11 @@ export default function PostVoteClient({
 
             if (!userId) {
                 return {
+                    previousDisplay,
                     previousFeeds,
                     optimisticallyUpdated: false,
                 }
             }
-
-            const nextVote = currentVote === voteType ? undefined : voteType;
 
             queryClient.setQueriesData<FeedData>(
                 {queryKey: POST_FEED_QUERY_KEY},
@@ -107,11 +130,16 @@ export default function PostVoteClient({
             );
 
             return {
+                previousDisplay,
                 previousFeeds,
                 optimisticallyUpdated: true,
             }
         },
         onError: (error, _voteType, context) => {
+            if (context) {
+                setDisplayVote(context.previousDisplay);
+            }
+
             if (context?.optimisticallyUpdated) {
                 context.previousFeeds.forEach(([queryKey, data]) => {
                     queryClient.setQueryData(queryKey, data);
@@ -136,6 +164,11 @@ export default function PostVoteClient({
                 queryKey: POST_FEED_QUERY_KEY,
             });
         },
+        onSuccess: () => {
+            if (refreshOnSuccess) {
+                router.refresh();
+            }
+        },
     });
 
     return (
@@ -148,9 +181,9 @@ export default function PostVoteClient({
                 aria-label="upvote"
                 disabled={isPending}
             >
-                <Arrow className={cn("-rotate-90", currentVote === "UP" && "text-destructive")}/>
+                <Arrow className={cn("-rotate-90", displayVote.currentVote === "UP" && "text-destructive")}/>
             </Button>
-            <p>{votesAmount}</p>
+            <p>{displayVote.votesAmount}</p>
             <Button
                 onClick={() => vote("DOWN")}
                 isIcon
@@ -159,7 +192,7 @@ export default function PostVoteClient({
                 aria-label="downvote"
                 disabled={isPending}
             >
-                <Arrow className={cn("rotate-90", currentVote === "DOWN" && "text-destructive")}/>
+                <Arrow className={cn("rotate-90", displayVote.currentVote === "DOWN" && "text-destructive")}/>
             </Button>
         </div>
     );

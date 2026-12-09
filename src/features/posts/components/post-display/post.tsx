@@ -10,8 +10,6 @@ interface PostProps {
     postAge: Date;
     carrierAvatar: string | Blob | undefined;
     carrierName: string;
-    carrierId: string;
-    isCreator: boolean;
     posterName: string | null;
     posterAvatar: string | Blob | undefined;
     isOnCarrierPage: boolean;
@@ -26,12 +24,10 @@ interface PostProps {
 
 export default function Post({
     carrierName, 
-    isCreator, 
     postAge, 
     carrierAvatar, 
     posterName,
     posterAvatar,
-    carrierId, 
     isOnCarrierPage,
     postTitle,
     postBody,
@@ -47,10 +43,8 @@ export default function Post({
         <article className="relative flex flex-col gap-2 rounded-md border-2 p-4 bg-post-background hover:bg-input-hover hover:cursor-pointer">
             <PostHeader 
                 carrierName={carrierName} 
-                isCreator={isCreator} 
                 postAge={postAge} 
                 carrierAvatar={carrierAvatar}
-                carrierId={carrierId}
                 posterName={posterName} 
                 isOnCarrierPage={isOnCarrierPage}
                 posterAvatar={posterAvatar}

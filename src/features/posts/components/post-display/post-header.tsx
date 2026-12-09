@@ -5,15 +5,12 @@ import {
 } from "@/src/components/ui/avatar";
 import DefaultCommunityAvatar from "@/src/components/icons/default-community-avatar";
 import { cn, formatTimeToNow } from "@/src/lib/utils";
-import JoinToggle from "@/src/components/ui/join-toggle";
 import Link from "next/link";
 
 interface PostProps {
     postAge: Date;
     carrierAvatar: string | Blob | undefined;
     carrierName: string;
-    carrierId: string;
-    isCreator: boolean;
     posterName: string | null;
     posterAvatar: string | Blob | undefined;
     isOnCarrierPage: boolean;
@@ -21,12 +18,10 @@ interface PostProps {
 
 export default function PostHeader({
     carrierName, 
-    isCreator, 
     carrierAvatar, 
     posterName,
     posterAvatar,
     postAge, 
-    carrierId, 
     isOnCarrierPage
 }: PostProps) {
     return (

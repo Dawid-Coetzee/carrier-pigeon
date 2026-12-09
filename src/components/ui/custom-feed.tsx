@@ -4,8 +4,6 @@ import { db } from "@/src/lib/db";
 import { PostWithAttachmentUrls } from "@/src/types/db";
 import { supabaseAdmin } from "@/src/lib/supabase-admin";
 import { getAuthSession } from "@/src/lib/auth";
-import { CarrierMembershipProvider } from "./carrier-membership-provider";
-
 
 export default async function CustomFeed() {
     const session = await getAuthSession();

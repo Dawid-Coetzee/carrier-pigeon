@@ -60,7 +60,6 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
     return (
         <ul className="flex flex-col col-span-2 space-y-6 list-none">
             {posts.map((post, index) => {
-                const isCreator = post.carrier.creatorId === session?.user.id;
                 const isOnCarrierPage = pathName === `/c/${encodeURIComponent(post.carrier.name)}`
                 const postBody = editorBodySchema.safeParse(post.body);
 
@@ -80,11 +79,9 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
                 if (index === posts.length - 1) {
                     return <li  key={post.id} ref={ref}>
                         <Post 
-                            carrierName={post.carrier.name} 
-                            isCreator={isCreator} 
+                            carrierName={post.carrier.name}  
                             postAge={post.createdAt} 
                             carrierAvatar={post.carrier.avatar ?? undefined} 
-                            carrierId={post.carrier.id}
                             posterName={post.author.username}
                             posterAvatar={post.author.image ?? undefined}
                             isOnCarrierPage={isOnCarrierPage}
@@ -100,11 +97,9 @@ const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
                 } else {
                     return <li key={post.id}>
                         <Post 
-                            carrierName={post.carrier.name} 
-                            isCreator={isCreator} 
+                            carrierName={post.carrier.name}  
                             postAge={post.createdAt} 
                             carrierAvatar={post.carrier.avatar ?? undefined} 
-                            carrierId={post.carrier.id}
                             posterName={post.author.username}
                             posterAvatar={post.author.image ?? undefined}
                             isOnCarrierPage={isOnCarrierPage}

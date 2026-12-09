@@ -3,7 +3,7 @@ import { db } from "@/src/lib/db";
 import { redis } from "@/src/lib/redis";
 import { postVoteValidator } from "@/src/lib/vote";
 import { CachedPost } from "@/src/types/redis";
-import { Prisma, VoteType } from "@prisma/client";
+import { VoteType } from "@prisma/client";
 import z from "zod";
 
 async function recountVotes(postId: string, voteType: VoteType) {
