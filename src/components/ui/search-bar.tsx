@@ -86,7 +86,7 @@ function SearchBarContent() {
                                         value={carrier.name}
                                         className="rounded-lg bg-primary-button-normal"
                                     >
-                                        <div className="w-full hover:bg-destructive rounded-lg flex gap-2 items-center p-1">
+                                        <div className="w-full hover:bg-destructive rounded-lg flex gap-2 items-center p-1 cursor-pointer">
                                             <Avatar className="size-4 shrink-0 md:size-6">
                                                 <AvatarImage src={carrier.avatar as string | Blob | undefined} alt={`c/${carrier.name}'s Avatar`} />
                                                 <AvatarFallback>
