@@ -1,20 +1,13 @@
-import CloseModal from "@/src/components/ui/close-modal";
+import AuthModalDialog from "@/src/components/ui/auth-modal-dialog";
 import SignUp from "@/src/components/ui/sign-up";
 
-type Props = {
-
-}
-
-export default function page({}: Props) {
+export default function page() {
     return (
-        <div className="fixed inset-0 z-10">
-            <div className="container flex items-center h-full max-w-lg mx-auto">
-                <div className="relative w-full h-fit rounded-lg">
-                    <CloseModal />
-
-                    <SignUp />
-                </div>
-            </div>
-        </div>
+        <AuthModalDialog
+            title="Sign up"
+            description="Create a Carrier Pigeon account."
+        >
+            <SignUp />
+        </AuthModalDialog>
     );
 }

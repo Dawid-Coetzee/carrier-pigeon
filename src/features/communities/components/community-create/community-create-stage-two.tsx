@@ -76,6 +76,7 @@ export default function CommunityCreateStageTwo({
                                 size="sm" 
                                 isIcon
                                 type="button"
+                                aria-label={type ==="banner" ? "Remove Banner" : "Remove Avatar"}
                                 onClick={() => {onFileDelete(type)}}
                             >
                                 <Trash className="size-4" />

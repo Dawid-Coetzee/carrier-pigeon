@@ -1,6 +1,5 @@
 import z from "zod";
 
-const MAX_ATTACHMENT_SIZE = 6 * 1024 * 1024;
 const attachmentSchema = z
     .file({ error: "Invalid value" })
     .mime(

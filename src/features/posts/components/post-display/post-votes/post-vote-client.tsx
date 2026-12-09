@@ -6,7 +6,7 @@ import { cn } from "@/src/lib/utils";
 import { postVoteRequest } from "@/src/lib/vote";
 import { PostWithAttachmentUrls } from "@/src/types/db";
 import { VoteType } from "@prisma/client";
-import { InfiniteData, QueryKey, useMutation, useQueryClient } from "@tanstack/react-query";
+import { InfiniteData, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
@@ -15,16 +15,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type FeedData = InfiniteData<PostWithAttachmentUrls[]>;
-
-type FeedSnapshot = [
-    QueryKey,
-    FeedData | undefined,
-]
-
-interface VoteMutationContext {
-    previousFeeds: FeedSnapshot[];
-    optimisticallyUpdated: boolean;
-}
 
 interface PostVoteClientProps {
     postId: string;

@@ -4,7 +4,6 @@ import { UnauthorizedPage } from "@/src/components/ui/unauthorized-page";
 import CreatePostContent from "./create-post-content";
 import { CommunityOption } from "../types";
 import CreatePostSelector from "./create-post-selector";
-import Button from "@/src/components/ui/button";
 
 interface CreatePostPageProps {
     initialCommunity?: CommunityOption;

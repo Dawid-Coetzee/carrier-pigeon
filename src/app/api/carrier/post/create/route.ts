@@ -1,7 +1,5 @@
 import { getAuthSession } from "@/src/lib/auth";
 import { db } from "@/src/lib/db";
-import z from "zod";
-import { Prisma } from "@prisma/client";
 import { createPostRequestSchema } from "@/src/features/posts/schema";
 import { supabaseAdmin } from "@/src/lib/supabase-admin";
 

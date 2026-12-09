@@ -22,6 +22,7 @@ export default function FocusCommentsButton({
             type="button"
             variant="primary"
             className="min-h-6 p-2 font-bold"
+            aria-label={`There are ${commentCount} comments, this button allows you to write a comment`}
             onClick={focusCommentInput}
         >
             <CommentsIcon className="size-6"/>

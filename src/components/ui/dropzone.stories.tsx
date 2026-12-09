@@ -13,14 +13,8 @@ type Story = StoryObj<typeof Dropzone>;
 
 export const Default = { 
     render: () => {
-        const [files, setFiles] = useState<File[]>([])
-
-        const onDrop = (acceptedFiles: File[]) => {
-            setFiles(acceptedFiles)
-        }
-
         return (
-            <Dropzone onDrop={onDrop}>
+            <Dropzone>
                 <DropzoneButton />
             </Dropzone>
         )

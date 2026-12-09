@@ -184,6 +184,7 @@ export default function PostContentPreview({
                                                 fill
                                                 sizes="90vw"
                                                 className="h-full w-full object-contain"
+                                                
                                             />
                                         ): (
                                             <video 

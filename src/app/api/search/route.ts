@@ -1,5 +1,4 @@
 import { db } from "@/src/lib/db";
-import { success } from "zod";
 
 export async function GET(request: Request) {
     const url = new URL(request.url)
@@ -11,7 +10,8 @@ export async function GET(request: Request) {
     const results = await db.carrier.findMany({
         where: {
             name: {
-                contains: q,
+                contains: q.trim(),
+                mode: "insensitive",
             },
         },
         include: {

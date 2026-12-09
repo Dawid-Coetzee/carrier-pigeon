@@ -14,12 +14,10 @@ import { PageLoading } from "@/src/components/ui/page-loading";
 import { Avatar, AvatarFallback, AvatarImage } from "@/src/components/ui/avatar";
 import DefaultCommunityAvatar from "@/src/components/icons/default-community-avatar";
 import Link from "next/link";
-import { cn, formatTimeToNow } from "@/src/lib/utils";
+import { formatTimeToNow } from "@/src/lib/utils";
 import { EditorBody, editorBodySchema } from "@/src/features/posts/schema";
 import PostVoteClient from "@/src/features/posts/components/post-display/post-votes/post-vote-client";
-import CommentsIcon from "@/src/components/icons/comments";
 import { getAuthSession } from "@/src/lib/auth";
-import { buttonVariants } from "@/src/components/ui/button";
 import CommentSection from "@/src/components/ui/comment-section";
 import FocusCommentsButton from "@/src/components/ui/focus-comments-button";
 
@@ -115,7 +113,7 @@ async function PageContents({params}: PostProps) {
                                     c/{post.carrier.name}
                                 </Link>
                                 
-                                <span className="min-w-0 truncate text-xs text-text2">p/{post.author.name}</span>
+                                <span className="min-w-0 truncate text-xs text-text2">p/{post.author.username}</span>
                             </div>
                         <span className="shrink-0">•</span>
                         <span className="shrink-0 whitespace-nowrap">{formatTimeToNow(post.createdAt)}</span>

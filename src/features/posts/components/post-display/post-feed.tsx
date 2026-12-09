@@ -1,7 +1,7 @@
 "use client";
 
 import { PostWithAttachmentUrls } from "@/src/types/db";
-import { FC, useCallback, useEffect, useState } from "react";
+import { FC, useEffect } from "react";
 import { useIntersection } from "@mantine/hooks"
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { INFINITE_SCROLLING_PAGINATION_RESULTS } from "@/src/config";
@@ -18,19 +18,14 @@ interface PostFeedProps {
 }
 
 const PostFeed: FC<PostFeedProps> = ({initialPosts, carrierName}) => {
-    const [root, setRoot] = useState<HTMLElement | null>(null);
-    const rootRef = useCallback((node: HTMLElement | null) => {
-        setRoot(node);
-    }, [])
     const { ref, entry } = useIntersection({
-        root,
         threshold: 1,
     });
 
     const {data: session} = useSession();
     const pathName = usePathname();
 
-    const { data, fetchNextPage, isFetchingNextPage } = useInfiniteQuery({
+    const { data, fetchNextPage } = useInfiniteQuery({
         queryKey: [...POST_FEED_QUERY_KEY, carrierName],
         initialPageParam: 1,
         queryFn: async ({ pageParam }) => {
