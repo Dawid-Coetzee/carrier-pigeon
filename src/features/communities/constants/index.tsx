@@ -34,7 +34,7 @@ export const COMMUNITY_CREATE_DIALOG_HEADER_TEXT = {
             <>
                 <strong>Hark, you ought to be informed.</strong>
                 <br />
-                Pray, I have arranged certain settings to aid your beginnings, which you may view and amend at any hour through your moderator's tools.
+                Pray, I have arranged certain settings to aid your beginnings, which you may view and amend at any hour through your moderator&apos;s tools.
             </>
         )
     },

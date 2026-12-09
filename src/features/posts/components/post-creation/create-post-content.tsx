@@ -145,7 +145,7 @@ export default function CreatePostContent({
                                 >
                                     <div className={cn("border-2 rounded-md border-dashed flex justify-center items-center min-h-40 relative w-full h-full", hasFiles && "border-solid border-3 border-gray-400")}>
                                         <div className={cn("w-full flex justify-center", hasFiles && "justify-between absolute top-0 p-6 z-10", videos.length > 0 && "justify-end")}>   
-                                            {videos.length === 0 && <DropzoneButton className={cn((isMobile && hasFiles) && "absolute top-2 left-1")} variant={hasFiles ? "primary" : "bordered"} text={hasFiles ? "Add" :"Add images or videos."} size={"sm"} isMobile={isMobile} isCustom={!hasFiles}/>}
+                                            {videos.length === 0 && <DropzoneButton className={cn((isMobile && hasFiles) && "absolute top-2 left-1")} variant={hasFiles ? "primary" : "bordered"} text={hasFiles ? "Add" :"Add images or videos."} size={"sm"} isCustom={!hasFiles}/>}
                                             {hasFiles && <Button
                                                 isIcon={true}
                                                 size={"sm"}
@@ -226,5 +226,4 @@ export default function CreatePostContent({
         </>
     );
 }
-
 

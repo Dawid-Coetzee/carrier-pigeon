@@ -1,6 +1,7 @@
 {
     "js/ts.tsdk.path": "node_modules/typescript/lib",
     "cSpell.words": [
+        "cmdk",
         "communityname",
         "cuid",
         "editorjs",
@@ -8,9 +9,12 @@
         "fcanvas",
         "hgetall",
         "hset",
+        "joshwooding",
         "quicktime",
+        "shiki",
         "splendour",
         "supabase",
+        "turbopack",
         "unbracket",
         "UPVOTES"
     ]

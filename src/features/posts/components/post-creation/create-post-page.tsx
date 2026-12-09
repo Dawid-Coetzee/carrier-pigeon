@@ -2,7 +2,7 @@ import { getAuthSession } from "@/src/lib/auth";
 import { db } from "@/src/lib/db";
 import { UnauthorizedPage } from "@/src/components/ui/unauthorized-page";
 import CreatePostContent from "./create-post-content";
-import { CommunityOption } from "../types";
+import { CommunityOption } from "../../types";
 import CreatePostSelector from "./create-post-selector";
 
 interface CreatePostPageProps {

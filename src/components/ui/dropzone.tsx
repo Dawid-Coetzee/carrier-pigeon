@@ -23,7 +23,6 @@ type DropzoneButtonProps = {
     text?: string;
     size?: "sm" | "md" | "lg" | null | undefined;
     className?: string;
-    isMobile: boolean;
     isCustom?: boolean; // allows the programmer to change if the icon shows with a custom boolean
 }
 

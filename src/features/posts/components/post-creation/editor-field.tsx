@@ -25,7 +25,9 @@ export function EditorField({
     const initialValueRef = useRef(value);
     const onChangeRef = useRef(onChange);
 
-    onChangeRef.current = onChange;
+    useEffect(() => {
+        onChangeRef.current = onChange;
+    }, [onChange]);
 
     useEffect(() => {
         let cancelled = false;

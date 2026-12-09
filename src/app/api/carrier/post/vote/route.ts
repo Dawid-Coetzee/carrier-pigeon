@@ -1,49 +1,7 @@
 import { getAuthSession } from "@/src/lib/auth";
 import { db } from "@/src/lib/db";
-import { redis } from "@/src/lib/redis";
 import { postVoteValidator } from "@/src/lib/vote";
-import { CachedPost } from "@/src/types/redis";
-import { VoteType } from "@prisma/client";
 import z from "zod";
-
-async function recountVotes(postId: string, voteType: VoteType) {
-    const CACHE_AFTER_UPVOTES = 1;
-
-    const post = await db.post.findUnique({
-        where: {
-            id: postId,
-        },
-        include: {
-            author: true,
-            votes: true,
-        },
-    });
-
-    if (!post) {
-        return Response.json({ error: "Post not found" }, { status: 404 });
-    }
-
-    const votesAmount = post.votes.reduce((acc, vote) => {
-        if (vote.type === "UP") return acc + 1;
-        if (vote.type === "DOWN") return acc - 1;
-        return acc;
-    }, 0)
-
-    if (votesAmount >= CACHE_AFTER_UPVOTES) {
-        const cachePayload: CachedPost = {
-            authorUsername: post.author.username ?? "",
-            content: JSON.stringify(post.body),
-            id: post.id,
-            title: post.title,
-            createdAt: post.createdAt,
-            currentVote: voteType,
-        };
-
-        await redis.hset(`post:${postId}`, cachePayload)
-    }
-
-    return Response.json("OK", {status: 200});
-}
 
 export async function PATCH(request: Request) {
     try {
@@ -97,8 +55,6 @@ export async function PATCH(request: Request) {
                 },
             })
         }
-
-        recountVotes(postId, voteType);
 
         return Response.json("OK", {status: 200});
 

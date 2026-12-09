@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/src/components/ui/avatar"
 import DefaultCommunityAvatar from "@/src/components/icons/default-community-avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/src/components/ui/dropdown-menu";
 import { buttonVariants } from "@/src/components/ui/button";
-import { CommunityOption } from "../types";
+import { CommunityOption } from "../../types";
 
 interface CreatePostSelectorProps {
     initialCommunity?: CommunityOption;

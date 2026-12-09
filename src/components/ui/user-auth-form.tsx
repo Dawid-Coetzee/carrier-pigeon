@@ -8,7 +8,7 @@ import Google from "../icons/google";
 import { toast } from "sonner";
 
 
-interface Props extends ComponentProps<"div">{};
+type Props = ComponentProps<"div">;
 
 const UserAuthForm: FC<Props> = ({className, ...props}) => {
 

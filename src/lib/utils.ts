@@ -21,7 +21,11 @@ const formatDistanceLocale = {
     almostXYears: '{{count}}y',
 }
 
-function formatDistance(token: string, count: number, options?: any): string {
+function formatDistance(
+    token: string,
+    count: number,
+    options?: { addSuffix?: boolean; comparison?: number },
+): string {
     options = options || {}
 
     const result = formatDistanceLocale[
@@ -29,7 +33,7 @@ function formatDistance(token: string, count: number, options?: any): string {
     ].replace('{{count}}', count.toString())
 
     if (options.addSuffix) {
-    if (options.comparison > 0) {
+    if ((options.comparison ?? 0) > 0) {
         return 'in ' + result
     } else {
         if (result === 'just now') return result
