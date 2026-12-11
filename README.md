@@ -248,9 +248,6 @@ If you have a suggestion or find a bug, [open an issue](https://github.com/Dawid
 
 No license file is currently included in this repository.
 
-<!-- CONTACT -->
-## Contact
-
 ## Contact
 
 Dawid Benjamin Coetzee · [Email](mailto:dawidbenjamincoetzee@duck.com) · [LinkedIn](https://www.linkedin.com/in/dawid-coetzee-00a034347/) · [GitHub](https://github.com/Dawid-Coetzee)
