@@ -55,7 +55,7 @@ export default function CommunityPageHeader({
                     </AvatarFallback>
                 </Avatar>
 
-                <CardTitle className="min-w-0 wrap-break-word text-lg font-semibold text-black md:text-3xl">
+                <CardTitle className="min-w-0 wrap-break-word text-lg font-semibold text-text1 md:text-3xl">
                     c/{name}
                 </CardTitle>
 

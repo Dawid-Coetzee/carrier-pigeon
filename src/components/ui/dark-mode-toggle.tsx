@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
 import Button from "./button";
 import { Moon, Sun } from "lucide-react";
 import ToggleLeft from "../icons/toggle-left";
@@ -9,7 +10,13 @@ import ToggleRight from "../icons/toggle-right";
 
 export default function DarkModeToggle() {
     const { resolvedTheme, setTheme } = useTheme();
-    const isDark = resolvedTheme === "dark";
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false,
+    );
+
+    const isDark = mounted && resolvedTheme === "dark";
 
     return (
         <Button

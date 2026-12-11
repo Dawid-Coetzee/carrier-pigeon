@@ -15,8 +15,10 @@ import CommunityNavItems from "@/src/features/communities/components/community-c
 import CommunityCreateDialog from "@/src/features/communities/components/community-create/community-create-dialog";
 import { getAuthSession } from "@/src/lib/auth";
 import { db } from "@/src/lib/db";
+import { connection } from "next/server";
 
 export async  function AppSidebar() {
+    await connection();
     const session = await getAuthSession();
 
     const joinedCarriers = session?.user
